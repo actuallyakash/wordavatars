@@ -1,0 +1,8 @@
+{
+  "src-js/customizer/index.js": {
+    "file": "assets/customizer-C_LYcEwG.js",
+    "name": "customizer",
+    "src": "src-js/customizer/index.js",
+    "isEntry": true
+  }
+}
