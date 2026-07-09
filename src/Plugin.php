@@ -28,6 +28,7 @@ final class Plugin {
 			'rest_api_init',
 			static function () use ( $registry ): void {
 				( new \WordAvatars\Rest\ThemesController( $registry ) )->register_routes();
+				( new \WordAvatars\Rest\MeController( $registry ) )->register_routes();
 			}
 		);
 	}
