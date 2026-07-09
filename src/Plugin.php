@@ -16,8 +16,11 @@ final class Plugin {
 
 		add_action( 'plugins_loaded', [ self::class, 'load_textdomain' ] );
 
+		$registry = new \WordAvatars\Theme\Registry();
+
+		( new \WordAvatars\Endpoint\SvgEndpoint( $registry ) )->register();
+
 		if ( function_exists( 'sodium_crypto_secretbox' ) ) {
-			$registry = new \WordAvatars\Theme\Registry();
 			( new \WordAvatars\Avatar\Renderer( $registry ) )->register();
 		}
 	}
