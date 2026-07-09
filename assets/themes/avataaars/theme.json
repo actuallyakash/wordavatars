@@ -1,0 +1,100 @@
+{
+    "name": "Avataaars",
+    "description": "Classic avatar style with customizable hair, clothes, accessories, and facial features.",
+    "svg": {
+        "width": 264,
+        "height": 280,
+        "viewBox": "0 0 264 280",
+        "shell": "shell.svg"
+    },
+    "parts": {
+        "tops": {
+            "label": "Top",
+            "elementId": "topElement",
+            "inputName": "topOps",
+            "reapplyColor": "hair-color"
+        },
+        "accessories": {
+            "label": "Accessories",
+            "elementId": "accessoryElement",
+            "inputName": "accessoriesOps",
+            "reapplyColor": null
+        },
+        "clothes": {
+            "label": "Clothes",
+            "elementId": "clothElement",
+            "inputName": "clothesOps",
+            "reapplyColor": "cloth-color"
+        },
+        "beards": {
+            "label": "Beard",
+            "elementId": "beardElement",
+            "inputName": "beardOps",
+            "reapplyColor": "beard-color"
+        },
+        "eyes": {
+            "label": "Eyes",
+            "elementId": "eyeElement",
+            "inputName": "eyesOps",
+            "reapplyColor": null
+        },
+        "eyebrows": {
+            "label": "Eyebrows",
+            "elementId": "eyebrowElement",
+            "inputName": "eyebrowOps",
+            "reapplyColor": null
+        },
+        "mouths": {
+            "label": "Mouth",
+            "elementId": "mouthElement",
+            "inputName": "mouthOps",
+            "reapplyColor": null
+        }
+    },
+    "colors": {
+        "circle-color": {
+            "label": "Circle Color",
+            "default": "#bbaadd",
+            "swatches": [
+                ["#FF0000", "#0000FF", "#FF6347", "#BBAADD"],
+                ["#BADA33", "#B000B5", "#A9FF47", "#DA8A12"]
+            ]
+        },
+        "hair-color": {
+            "label": "Hair Color",
+            "default": "#28354B",
+            "swatches": [
+                ["#FFFFB1", "#FF5C5C", "#FFFFFF", "#FF488E"],
+                ["#E6E6E6", "#25557C", "#5199E4", "#FFAFB9"],
+                ["#FFDEB5", "#A7FFC4", "#65C9FF", "#262E33"],
+                ["#3C4F5C", "#B1E2FF", "#929598"]
+            ]
+        },
+        "beard-color": {
+            "label": "Beard Color",
+            "default": "#4a312c",
+            "swatches": [
+                ["#A55728", "#C93305", "#4A312C", "#724133"],
+                ["#ECDCBF", "#2C1B18", "#D6B370", "#B58143"]
+            ]
+        },
+        "cloth-color": {
+            "label": "Cloth Color",
+            "default": "#3a4c5a",
+            "swatches": [
+                ["#A7FFC4", "#FFDEB5", "#B1E2FF", "#262E33"],
+                ["#FF5C5C", "#3C4F5C", "#FFFFB1", "#FFFFFF"],
+                ["#5199E4", "#929598", "#FF488E", "#FFAFB9"],
+                ["#65C9FF", "#E6E6E6", "#25557C"]
+            ]
+        },
+        "skin-color": {
+            "label": "Skin Color",
+            "default": "#edb98a",
+            "swatches": [
+                ["#EDB98A", "#FD9841", "#614335", "#D08B5B"],
+                ["#AE5D29", "#F8D25C", "#FFDBB4"]
+            ]
+        }
+    }
+}
