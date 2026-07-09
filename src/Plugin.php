@@ -23,6 +23,13 @@ final class Plugin {
 		if ( function_exists( 'sodium_crypto_secretbox' ) ) {
 			( new \WordAvatars\Avatar\Renderer( $registry ) )->register();
 		}
+
+		add_action(
+			'rest_api_init',
+			static function () use ( $registry ): void {
+				( new \WordAvatars\Rest\ThemesController( $registry ) )->register_routes();
+			}
+		);
 	}
 
 	public static function load_textdomain(): void {
