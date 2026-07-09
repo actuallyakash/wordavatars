@@ -15,6 +15,11 @@ final class Plugin {
 		require_once WORDAVATARS_DIR . '/src/Endpoint/url.php';
 
 		add_action( 'plugins_loaded', [ self::class, 'load_textdomain' ] );
+
+		if ( function_exists( 'sodium_crypto_secretbox' ) ) {
+			$registry = new \WordAvatars\Theme\Registry();
+			( new \WordAvatars\Avatar\Renderer( $registry ) )->register();
+		}
 	}
 
 	public static function load_textdomain(): void {
