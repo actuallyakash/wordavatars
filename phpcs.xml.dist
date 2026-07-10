@@ -1,0 +1,146 @@
+<?xml version="1.0"?>
+<ruleset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="WordAvatars" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/squizlabs/PHP_CodeSniffer/master/phpcs.xsd">
+
+	<description>WordAvatars Coding Standards</description>
+
+	<!-- Check all PHP files in directory tree by default. -->
+	<arg name="extensions" value="php" />
+
+	<!-- Show progress and sniff codes in all reports. -->
+	<arg value="ps" />
+
+	<!-- Check up to 20 files simultaneously. -->
+	<arg name="parallel" value="20" />
+
+	<file>.</file>
+
+	<!-- Exclude. -->
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+	<exclude-pattern>*/docs/*</exclude-pattern>
+	<!-- One-time asset-port build script, not shipped WordPress code. -->
+	<exclude-pattern>*/bin/*</exclude-pattern>
+
+	<!--
+	WordPress Rules.
+	-->
+
+	<rule ref="WordPress-Extra">
+		<exclude name="Generic.Arrays.DisallowShortArraySyntax.Found" />
+		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase" />
+		<exclude name="WordPress.Files.FileName.InvalidClassFileName" />
+		<exclude name="WordPress.PHP.DisallowShortTernary.Found" />
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found" />
+		<exclude name="Universal.Operators.DisallowShortTernary.Found" />
+		<exclude name="Universal.UseStatements.NoUselessAliases.Found" />
+		<exclude name="WordPress.WP.Capabilities.Unknown" />
+	</rule>
+
+	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
+		<properties>
+			<property name="maxColumn" value="1000" />
+		</properties>
+	</rule>
+
+	<!-- Enforce the plugin text domain on every translation call. -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wordavatars" />
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Enforce plugin-prefixed global symbols. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wordavatars" />
+				<element value="WordAvatars" />
+				<element value="WORDAVATARS" />
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+	Docs Rules.
+
+	These are the WordPress-Docs commenting rules with alignment/format
+	nitpicks removed, keeping the requirement that classes and functions
+	are documented.
+	-->
+
+	<rule ref="Squiz.Commenting">
+		<exclude name="Squiz.Commenting.BlockComment.SingleLine" />
+		<exclude name="Squiz.Commenting.BlockComment.FirstLineIndent" />
+		<exclude name="Squiz.Commenting.BlockComment.LineIndent" />
+		<exclude name="Squiz.Commenting.BlockComment.LastLineIndent" />
+		<exclude name="Squiz.Commenting.BlockComment.WrongStart" />
+		<exclude name="Squiz.Commenting.BlockComment.NoEmptyLineAfter" />
+		<exclude name="Squiz.Commenting.ClassComment.TagNotAllowed" />
+		<exclude name="Squiz.Commenting.ClosingDeclarationComment.Missing" />
+		<exclude name="Squiz.Commenting.DocCommentAlignment.SpaceAfterStar" />
+		<exclude name="Squiz.Commenting.FileComment.IncorrectAuthor" />
+		<exclude name="Squiz.Commenting.FileComment.IncorrectCopyright" />
+		<exclude name="Squiz.Commenting.FileComment.MissingAuthorTag" />
+		<exclude name="Squiz.Commenting.FileComment.MissingSubpackageTag" />
+		<exclude name="Squiz.Commenting.FileComment.MissingCopyrightTag" />
+		<exclude name="Squiz.Commenting.FileComment.PackageTagOrder" />
+		<exclude name="Squiz.Commenting.FileComment.SubpackageTagOrder" />
+		<exclude name="Squiz.Commenting.FileComment.AuthorTagOrder" />
+		<exclude name="Squiz.Commenting.FileComment.CopyrightTagOrder" />
+		<exclude name="Squiz.Commenting.FunctionComment.IncorrectParamVarName" />
+		<exclude name="Squiz.Commenting.FunctionComment.InvalidReturn" />
+		<exclude name="Squiz.Commenting.FunctionComment.InvalidReturnNotVoid" />
+		<exclude name="Squiz.Commenting.FunctionComment.MissingReturn" />
+		<exclude name="Squiz.Commenting.FunctionComment.ScalarTypeHintMissing" />
+		<exclude name="Squiz.Commenting.FunctionComment.TypeHintMissing" />
+		<exclude name="Squiz.Commenting.FunctionComment.ParamCommentNotCapital" />
+		<exclude name="Squiz.Commenting.InlineComment.DocBlock" />
+		<exclude name="Squiz.Commenting.InlineComment.NotCapital" />
+		<exclude name="Squiz.Commenting.InlineComment.SpacingAfter" />
+		<exclude name="Squiz.Commenting.LongConditionClosingComment" />
+		<exclude name="Squiz.Commenting.PostStatementComment" />
+		<exclude name="Squiz.Commenting.VariableComment.IncorrectVarType" />
+		<exclude name="Squiz.Commenting.VariableComment.TagNotAllowed" />
+		<exclude name="Squiz.Commenting.VariableComment.VarOrder" />
+	</rule>
+
+	<rule ref="Generic.Commenting.DocComment">
+		<exclude name="Generic.Commenting.DocComment.TagValueIndent" />
+		<exclude name="Generic.Commenting.DocComment.ParamNotFirst" />
+		<exclude name="Generic.Commenting.DocComment.ParamGroup" />
+		<exclude name="Generic.Commenting.DocComment.NonParamGroup" />
+		<exclude name="Generic.Commenting.DocComment.TagsNotGrouped" />
+		<exclude name="Generic.Commenting.DocComment.ContentAfterOpen" />
+		<exclude name="Generic.Commenting.DocComment.SpacingBeforeShort" />
+		<exclude name="Generic.Commenting.DocComment.ContentBeforeClose" />
+	</rule>
+
+	<!--
+	Modern PHP Rules.
+	-->
+
+	<!-- Disallow long array syntax. -->
+	<rule ref="Generic.Arrays.DisallowLongArraySyntax" />
+
+	<!-- Single statement on same line. -->
+	<rule ref="Generic.Formatting.DisallowMultipleStatements" />
+
+	<!-- Namespacing required for classes. -->
+	<rule ref="PSR1.Classes.ClassDeclaration" />
+
+	<!-- Declare symbols or run code, but not both. -->
+	<rule ref="PSR1.Files.SideEffects" />
+
+	<!-- Namespacing of `use` statements. -->
+	<rule ref="PSR2.Namespaces.UseDeclaration">
+		<exclude name="PSR2.Namespaces.UseDeclaration.MultipleDeclarations" />
+	</rule>
+
+	<rule ref="Squiz.WhiteSpace.SuperfluousWhitespace">
+		<exclude name="Squiz.WhiteSpace.SuperfluousWhitespace.EmptyLines" />
+	</rule>
+
+</ruleset>

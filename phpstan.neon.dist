@@ -1,0 +1,13 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: max
+	paths:
+		- wordavatars.php
+		- uninstall.php
+		- src
+		- assets/render.php
+	excludePaths:
+		# One-time asset-port build script, runs outside WordPress.
+		- bin
