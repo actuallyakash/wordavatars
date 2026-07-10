@@ -31,6 +31,10 @@ final class Plugin {
 				( new \WordAvatars\Rest\MeController( $registry ) )->register_routes();
 			}
 		);
+
+		if ( is_admin() ) {
+			( new \WordAvatars\ProfileScreen() )->register();
+		}
 	}
 
 	public static function load_textdomain(): void {
