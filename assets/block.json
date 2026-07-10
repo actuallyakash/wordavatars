@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wordavatars/customizer",
+	"title": "Avatar Customizer",
+	"category": "widgets",
+	"icon": "admin-users",
+	"description": "Lets logged-in visitors design their own avatar.",
+	"textdomain": "wordavatars",
+	"editorScript": "file:../dist/block-edit.js",
+	"render": "file:./render.php"
+}

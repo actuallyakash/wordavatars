@@ -1,4 +1,10 @@
 {
+  "src-js/block/edit.js": {
+    "file": "block-edit.js",
+    "name": "block-edit",
+    "src": "src-js/block/edit.js",
+    "isEntry": true
+  },
   "src-js/customizer/index.js": {
     "file": "assets/customizer-DI0lyOzd.js",
     "name": "customizer",

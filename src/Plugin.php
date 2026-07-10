@@ -35,6 +35,8 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new \WordAvatars\ProfileScreen() )->register();
 		}
+
+		( new \WordAvatars\Block() )->register();
 	}
 
 	public static function load_textdomain(): void {

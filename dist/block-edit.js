@@ -1,0 +1,1 @@
+const{__:e}=window.wp.i18n,{registerBlockType:o}=window.wp.blocks,{createElement:r}=window.wp.element;o("wordavatars/customizer",{edit(){return r("div",{className:"wordavatars-block-placeholder"},e("Avatar Customizer — visible to logged-in viewers on the front end.","wordavatars"))},save(){return null}});
