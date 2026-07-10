@@ -1,8 +1,11 @@
 {
   "src-js/customizer/index.js": {
-    "file": "assets/customizer-C_LYcEwG.js",
+    "file": "assets/customizer-DI0lyOzd.js",
     "name": "customizer",
     "src": "src-js/customizer/index.js",
-    "isEntry": true
+    "isEntry": true,
+    "css": [
+      "assets/customizer-C752V-od.css"
+    ]
   }
 }
