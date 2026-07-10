@@ -1,0 +1,81 @@
+{
+    "name": "Adventurer",
+    "description": "Cute illustrated avatar style with customizable hair, eyes, eyebrows, mouth, glasses, earrings, and features.",
+    "svg": {
+        "width": 264,
+        "height": 264,
+        "viewBox": "0 0 1024 1024",
+        "shell": "shell.svg"
+    },
+    "parts": {
+        "hair": {
+            "label": "Hair",
+            "elementId": "hairElement",
+            "inputName": "hairOps",
+            "reapplyColor": "hair-color"
+        },
+        "eyes": {
+            "label": "Eyes",
+            "elementId": "eyeElement",
+            "inputName": "eyesOps",
+            "reapplyColor": null
+        },
+        "eyebrows": {
+            "label": "Eyebrows",
+            "elementId": "eyebrowElement",
+            "inputName": "eyebrowOps",
+            "reapplyColor": null
+        },
+        "mouths": {
+            "label": "Mouth",
+            "elementId": "mouthElement",
+            "inputName": "mouthOps",
+            "reapplyColor": null
+        },
+        "glasses": {
+            "label": "Glasses",
+            "elementId": "glassesElement",
+            "inputName": "glassesOps",
+            "reapplyColor": null
+        },
+        "earrings": {
+            "label": "Earrings",
+            "elementId": "earringElement",
+            "inputName": "earringOps",
+            "reapplyColor": null
+        },
+        "features": {
+            "label": "Features",
+            "elementId": "featureElement",
+            "inputName": "featureOps",
+            "reapplyColor": null
+        }
+    },
+    "colors": {
+        "circle-color": {
+            "label": "Background",
+            "default": "#b6e3f4",
+            "swatches": [
+                ["#b6e3f4", "#c0aede", "#d1d4f9", "#ffd5dc"],
+                ["#ffdfbf", "#f9e0ae", "#a3e4a1", "#FFFFFF"]
+            ]
+        },
+        "hair-color": {
+            "label": "Hair Color",
+            "default": "#AC6511",
+            "swatches": [
+                ["#AC6511", "#2C1B18", "#724133", "#A55728"],
+                ["#C93305", "#D6B370", "#B58143", "#4A312C"],
+                ["#ECDCBF", "#E8E1E1", "#F59797", "#000000"]
+            ]
+        },
+        "skin-color": {
+            "label": "Skin Color",
+            "default": "#ECAD80",
+            "swatches": [
+                ["#ECAD80", "#F2D3B1", "#D08B5B", "#AE5D29"],
+                ["#614335", "#FD9841", "#FFDBB4", "#EDB98A"]
+            ]
+        }
+    }
+}
