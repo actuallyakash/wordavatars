@@ -48,6 +48,11 @@ final class Plugin {
 			add_option( 'wordavatars_db_version', 1 );
 		}
 
+		// init has already fired by the time the activation hook runs, so the
+		// SVG endpoint's rewrite rule isn't in memory yet — register it here
+		// directly, or flush_rewrite_rules() would serialize a rule set that
+		// doesn't include ours until the next request.
+		( new \WordAvatars\Endpoint\SvgEndpoint( new \WordAvatars\Theme\Registry() ) )->add_rewrite_rule();
 		flush_rewrite_rules();
 	}
 
