@@ -1,4 +1,9 @@
 <?php
+/**
+ * Uninstall cleanup: removes all data the plugin has stored.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 

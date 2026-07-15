@@ -1,4 +1,9 @@
 <?php
+/**
+ * REST controller for theme discovery and manifests.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 
@@ -16,32 +21,48 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Exposes GET /wordavatars/v1/themes and GET /wordavatars/v1/themes/{slug}.
+ */
 final class ThemesController extends WP_REST_Controller {
+	/**
+	 * REST namespace for all plugin routes.
+	 */
+	private const ROUTE_NAMESPACE = 'wordavatars/v1';
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Registry $registry Theme registry to expose.
+	 */
 	public function __construct( private readonly Registry $registry ) {
-		$this->namespace = 'wordavatars/v1';
+		$this->namespace = self::ROUTE_NAMESPACE;
 		$this->rest_base = 'themes';
 	}
 
+	/**
+	 * Registers the /themes routes.
+	 */
 	public function register_routes(): void {
 		register_rest_route(
-			$this->namespace,
+			self::ROUTE_NAMESPACE,
 			'/' . $this->rest_base,
 			[
 				[
 					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_items' ],
+					'callback'            => [ $this, 'get_theme_list' ],
 					'permission_callback' => '__return_true',
 				],
 			]
 		);
 
 		register_rest_route(
-			$this->namespace,
+			self::ROUTE_NAMESPACE,
 			'/' . $this->rest_base . '/(?P<slug>[a-z0-9-]+)',
 			[
 				[
 					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_item' ],
+					'callback'            => [ $this, 'get_theme_data' ],
 					'permission_callback' => '__return_true',
 					'args'                => [
 						'slug' => [
@@ -54,7 +75,12 @@ final class ThemesController extends WP_REST_Controller {
 		);
 	}
 
-	public function get_items( WP_REST_Request $request ): WP_REST_Response {
+	/**
+	 * Lightweight list of available themes.
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 */
+	public function get_theme_list( WP_REST_Request $request ): WP_REST_Response {
 		$items = array_map(
 			static fn ( Theme $theme ): array => [
 				'slug'        => $theme->slug(),
@@ -67,8 +93,14 @@ final class ThemesController extends WP_REST_Controller {
 		return new WP_REST_Response( $items );
 	}
 
-	public function get_item( WP_REST_Request $request ): WP_REST_Response|WP_Error {
-		$theme = $this->registry->get( (string) $request->get_param( 'slug' ) );
+	/**
+	 * Full manifest for one theme, including inlined part SVG bodies.
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 */
+	public function get_theme_data( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		$slug  = $request->get_param( 'slug' );
+		$theme = is_string( $slug ) ? $this->registry->get( $slug ) : null;
 
 		if ( null === $theme ) {
 			return new WP_Error( 'wordavatars_theme_not_found', __( 'Theme not found.', 'wordavatars' ), [ 'status' => 404 ] );

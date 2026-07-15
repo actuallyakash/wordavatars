@@ -1,4 +1,9 @@
 <?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 
@@ -8,7 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Wires every plugin component into WordPress.
+ */
 final class Plugin {
+	/**
+	 * Loads function files and registers all hooks.
+	 */
 	public static function boot(): void {
 		require_once WORDAVATARS_DIR . '/src/Avatar/composer.php';
 		require_once WORDAVATARS_DIR . '/src/Avatar/identicon.php';
@@ -39,10 +50,16 @@ final class Plugin {
 		( new \WordAvatars\Block() )->register();
 	}
 
+	/**
+	 * Loads the plugin text domain.
+	 */
 	public static function load_textdomain(): void {
 		load_plugin_textdomain( 'wordavatars', false, dirname( plugin_basename( WORDAVATARS_FILE ) ) . '/languages' );
 	}
 
+	/**
+	 * Activation hook: seeds options and flushes rewrite rules.
+	 */
 	public static function activate(): void {
 		if ( false === get_option( 'wordavatars_db_version' ) ) {
 			add_option( 'wordavatars_db_version', 1 );
@@ -56,6 +73,9 @@ final class Plugin {
 		flush_rewrite_rules();
 	}
 
+	/**
+	 * Deactivation hook: removes the plugin's rewrite rule.
+	 */
 	public static function deactivate(): void {
 		flush_rewrite_rules();
 	}

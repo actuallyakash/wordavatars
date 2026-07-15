@@ -1,4 +1,9 @@
 <?php
+/**
+ * Public SVG avatar endpoint.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 
@@ -13,16 +18,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Serves composed avatar SVGs at /wordavatars/<token>/<hash>.svg, with a
+ * query-arg fallback for sites without pretty permalinks.
+ */
 final class SvgEndpoint {
+	/**
+	 * Constructor.
+	 *
+	 * @param Registry $registry Theme registry for composition.
+	 */
 	public function __construct( private readonly Registry $registry ) {
 	}
 
+	/**
+	 * Registers the rewrite rule, query vars, and request handler.
+	 */
 	public function register(): void {
 		add_action( 'init', [ $this, 'add_rewrite_rule' ] );
 		add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
 		add_action( 'template_redirect', [ $this, 'maybe_serve' ] );
 	}
 
+	/**
+	 * Maps the pretty URL shape onto the endpoint query vars.
+	 */
 	public function add_rewrite_rule(): void {
 		add_rewrite_rule(
 			'^wordavatars/([a-zA-Z0-9_-]+)/([a-f0-9]{10})\.svg$',
@@ -32,8 +52,11 @@ final class SvgEndpoint {
 	}
 
 	/**
-	 * @param list<string> $vars
-	 * @return list<string>
+	 * Registers the endpoint query vars.
+	 *
+	 * @param string[] $vars Public query vars.
+	 *
+	 * @return string[]
 	 */
 	public function add_query_vars( array $vars ): array {
 		$vars[] = 'wordavatars';
@@ -42,23 +65,29 @@ final class SvgEndpoint {
 		return $vars;
 	}
 
+	/**
+	 * Serves the composed SVG when the request targets this endpoint.
+	 */
 	public function maybe_serve(): void {
-		$token = (string) get_query_var( 'wordavatars' );
+		$token = get_query_var( 'wordavatars' );
 
-		if ( '' === $token ) {
+		if ( ! is_string( $token ) || '' === $token ) {
 			return;
 		}
 
-		$hash = (string) get_query_var( 'wordavatars_hash' );
+		$hash = get_query_var( 'wordavatars_hash' );
+		$hash = is_string( $hash ) ? $hash : '';
 
 		$config = $this->resolve_config( $token );
 
-		if ( null === $config || $hash !== config_hash( $config ) ) {
+		if ( null === $config || config_hash( $config ) !== $hash ) {
 			status_header( 404 );
 			exit;
 		}
 
-		$theme = $this->registry->get( $config['theme'] ) ?? $this->registry->get( $this->registry->default_slug() );
+		$theme_slug = $config['theme'] ?? null;
+		$theme      = is_string( $theme_slug ) ? $this->registry->get( $theme_slug ) : null;
+		$theme    ??= $this->registry->get( $this->registry->default_slug() );
 
 		if ( null === $theme ) {
 			status_header( 404 );
@@ -68,24 +97,40 @@ final class SvgEndpoint {
 		$cache_key = 'wordavatars:svg:' . $token . ':' . $hash;
 		$svg       = wp_cache_get( $cache_key, 'wordavatars' );
 
-		if ( false === $svg ) {
+		if ( ! is_string( $svg ) ) {
 			$svg = compose_svg( $theme, $config );
 			wp_cache_set( $cache_key, $svg, 'wordavatars', DAY_IN_SECONDS );
 		}
 
 		header( 'Content-Type: image/svg+xml' );
 		header( 'Cache-Control: public, max-age=31536000, immutable' );
-		echo $svg;
+		echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Serving a composed SVG image response, not HTML page output.
 		exit;
 	}
 
+	/**
+	 * Resolves an endpoint token to an avatar config.
+	 *
+	 * @param string $token Endpoint token (u<id> or e<encrypted-email>).
+	 *
+	 * @return array<string, mixed>|null
+	 */
 	private function resolve_config( string $token ): ?array {
 		if ( str_starts_with( $token, 'u' ) ) {
 			$user_id = (int) substr( $token, 1 );
 			$raw     = get_user_meta( $user_id, '_wordavatars_config', true );
 			$decoded = ( is_string( $raw ) && '' !== $raw ) ? json_decode( $raw, true ) : null;
 
-			return is_array( $decoded ) ? $decoded : null;
+			if ( ! is_array( $decoded ) ) {
+				return null;
+			}
+
+			/**
+			 * Config keys are strings by construction (validated on save).
+			 *
+			 * @var array<string, mixed> $decoded
+			 */
+			return $decoded;
 		}
 
 		if ( str_starts_with( $token, 'e' ) ) {

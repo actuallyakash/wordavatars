@@ -1,4 +1,9 @@
 <?php
+/**
+ * REST controller for the current user's avatar config.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 
@@ -17,41 +22,67 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Exposes GET/PUT/DELETE /wordavatars/v1/me, always operating on the
+ * current user — there is deliberately no user_id parameter.
+ */
 final class MeController extends WP_REST_Controller {
+	/**
+	 * REST namespace for all plugin routes.
+	 */
+	private const ROUTE_NAMESPACE = 'wordavatars/v1';
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Registry $registry Theme registry for validation and identicons.
+	 */
 	public function __construct( private readonly Registry $registry ) {
-		$this->namespace = 'wordavatars/v1';
+		$this->namespace = self::ROUTE_NAMESPACE;
 		$this->rest_base = 'me';
 	}
 
+	/**
+	 * Registers the /me route.
+	 */
 	public function register_routes(): void {
 		register_rest_route(
-			$this->namespace,
+			self::ROUTE_NAMESPACE,
 			'/' . $this->rest_base,
 			[
 				[
 					'methods'             => WP_REST_Server::READABLE,
-					'callback'            => [ $this, 'get_item' ],
+					'callback'            => [ $this, 'get_config' ],
 					'permission_callback' => [ $this, 'check_logged_in' ],
 				],
 				[
 					'methods'             => WP_REST_Server::EDITABLE,
-					'callback'            => [ $this, 'update_item' ],
+					'callback'            => [ $this, 'update_config' ],
 					'permission_callback' => [ $this, 'check_logged_in' ],
 				],
 				[
 					'methods'             => WP_REST_Server::DELETABLE,
-					'callback'            => [ $this, 'delete_item' ],
+					'callback'            => [ $this, 'delete_config' ],
 					'permission_callback' => [ $this, 'check_logged_in' ],
 				],
 			]
 		);
 	}
 
+	/**
+	 * Permission callback: any logged-in user.
+	 */
 	public function check_logged_in(): bool {
 		return is_user_logged_in();
 	}
 
-	public function get_item( WP_REST_Request $request ): WP_REST_Response {
+	/**
+	 * Returns the current user's saved config, or their identicon-derived
+	 * starter config when nothing is saved yet.
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 */
+	public function get_config( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$user_id = get_current_user_id();
 		$raw     = get_user_meta( $user_id, '_wordavatars_config', true );
 
@@ -71,6 +102,10 @@ final class MeController extends WP_REST_Controller {
 		$theme = $this->registry->get( $this->registry->default_slug() );
 		$user  = get_userdata( $user_id );
 
+		if ( null === $theme || false === $user ) {
+			return new WP_Error( 'wordavatars_unavailable', __( 'Avatar data is unavailable.', 'wordavatars' ), [ 'status' => 500 ] );
+		}
+
 		$config = generate_identicon_config( $theme, $user->user_email );
 
 		return new WP_REST_Response(
@@ -81,7 +116,12 @@ final class MeController extends WP_REST_Controller {
 		);
 	}
 
-	public function update_item( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+	/**
+	 * Validates and saves the current user's config (full-object replace).
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 */
+	public function update_config( WP_REST_Request $request ): WP_REST_Response|WP_Error {
 		$config = $request->get_json_params();
 
 		$error = $this->validate_config( $config );
@@ -100,12 +140,24 @@ final class MeController extends WP_REST_Controller {
 		);
 	}
 
-	public function delete_item( WP_REST_Request $request ): WP_REST_Response {
+	/**
+	 * Deletes the current user's saved config; they revert to their identicon.
+	 *
+	 * @param WP_REST_Request $request Current request.
+	 */
+	public function delete_config( WP_REST_Request $request ): WP_REST_Response {
 		delete_user_meta( get_current_user_id(), '_wordavatars_config' );
 
 		return new WP_REST_Response( [ 'deleted' => true ] );
 	}
 
+	/**
+	 * Strictly validates an incoming config against the theme it names.
+	 *
+	 * @param mixed $config Decoded request body.
+	 *
+	 * @return WP_Error|null An error to return, or null when valid.
+	 */
 	private function validate_config( mixed $config ): ?WP_Error {
 		if ( ! is_array( $config ) ) {
 			return new WP_Error( 'wordavatars_invalid_config', __( 'Config must be a JSON object.', 'wordavatars' ), [ 'status' => 400 ] );

@@ -1,4 +1,9 @@
 <?php
+/**
+ * Gravatar-replacing avatar filters.
+ *
+ * @package WordAvatars
+ */
 
 declare(strict_types=1);
 
@@ -15,15 +20,34 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Hooks pre_get_avatar and get_avatar_url so every avatar WordPress
+ * renders resolves through WordAvatars instead of Gravatar.
+ */
 final class Renderer {
+	/**
+	 * Constructor.
+	 *
+	 * @param Registry $registry Theme registry for identicon generation.
+	 */
 	public function __construct( private readonly Registry $registry ) {
 	}
 
+	/**
+	 * Registers the avatar filters.
+	 */
 	public function register(): void {
 		add_filter( 'pre_get_avatar', [ $this, 'filter_avatar_html' ], 10, 3 );
-		add_filter( 'get_avatar_url', [ $this, 'filter_avatar_url' ], 10, 3 );
+		add_filter( 'get_avatar_url', [ $this, 'filter_avatar_url' ], 10, 2 );
 	}
 
+	/**
+	 * Short-circuits get_avatar() with a WordAvatars <img> tag.
+	 *
+	 * @param string               $avatar      Avatar HTML from earlier filters.
+	 * @param mixed                $id_or_email User identifier WordPress passed in.
+	 * @param array<string, mixed> $args        Avatar display arguments.
+	 */
 	public function filter_avatar_html( string $avatar, mixed $id_or_email, array $args ): string {
 		$url = $this->resolve_url( $id_or_email );
 
@@ -31,24 +55,54 @@ final class Renderer {
 			return $avatar;
 		}
 
-		$size  = (int) ( $args['size'] ?? 96 );
-		$alt   = esc_attr( (string) ( $args['alt'] ?? '' ) );
-		$class = implode( ' ', array_merge( [ 'avatar', 'wordavatars-avatar' ], (array) ( $args['class'] ?? [] ) ) );
+		$size = $args['size'] ?? 96;
+		$size = is_numeric( $size ) ? (int) $size : 96;
+
+		$alt = $args['alt'] ?? '';
+		$alt = is_string( $alt ) ? $alt : '';
+
+		$extra_classes = $args['class'] ?? [];
+
+		if ( is_string( $extra_classes ) ) {
+			$extra_classes = explode( ' ', $extra_classes );
+		}
+
+		$classes = [ 'avatar', 'wordavatars-avatar' ];
+
+		if ( is_array( $extra_classes ) ) {
+			foreach ( $extra_classes as $extra_class ) {
+				if ( is_string( $extra_class ) ) {
+					$classes[] = $extra_class;
+				}
+			}
+		}
 
 		return sprintf(
 			'<img alt="%s" src="%s" class="%s" height="%d" width="%d" loading="lazy" decoding="async" />',
-			$alt,
+			esc_attr( $alt ),
 			esc_url( $url ),
-			esc_attr( $class ),
+			esc_attr( implode( ' ', $classes ) ),
 			$size,
 			$size
 		);
 	}
 
-	public function filter_avatar_url( string $url, mixed $id_or_email, array $args ): string {
+	/**
+	 * Replaces Gravatar URLs with WordAvatars endpoint URLs.
+	 *
+	 * @param string $url         Avatar URL from earlier filters.
+	 * @param mixed  $id_or_email User identifier WordPress passed in.
+	 */
+	public function filter_avatar_url( string $url, mixed $id_or_email ): string {
 		return $this->resolve_url( $id_or_email ) ?? $url;
 	}
 
+	/**
+	 * Resolves the WordAvatars URL for a user identifier, or null when
+	 * no avatar can be produced (no resolvable email).
+	 *
+	 * @param mixed $id_or_email User identifier WordPress passed in.
+	 */
 	private function resolve_url( mixed $id_or_email ): ?string {
 		[ $user_id, $email ] = $this->resolve_identity( $id_or_email );
 
@@ -79,7 +133,14 @@ final class Renderer {
 		return svg_endpoint_url( encode_email_token( $email ), $config );
 	}
 
-	/** @return array{0: int|null, 1: string|null} */
+	/**
+	 * Normalizes the many identifier shapes get_avatar() accepts into
+	 * a user ID and email pair.
+	 *
+	 * @param mixed $id_or_email User ID, email, WP_User, or WP_Comment.
+	 *
+	 * @return array{0: int|null, 1: string|null}
+	 */
 	private function resolve_identity( mixed $id_or_email ): array {
 		if ( $id_or_email instanceof WP_User ) {
 			return [ $id_or_email->ID, $id_or_email->user_email ];

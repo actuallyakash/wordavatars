@@ -35,6 +35,23 @@
 		<exclude name="Universal.Operators.DisallowShortTernary.Found" />
 		<exclude name="Universal.UseStatements.NoUselessAliases.Found" />
 		<exclude name="WordPress.WP.Capabilities.Unknown" />
+		<!--
+		Every file read in this plugin is a local, plugin-shipped asset
+		(theme.json, SVG parts, the Vite manifest) — wp_remote_get() does
+		not apply.
+		-->
+		<exclude name="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents" />
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<properties>
+			<property name="allowed_custom_properties" type="array">
+				<element value="preserveWhiteSpace" />
+				<element value="firstChild" />
+				<element value="documentElement" />
+				<element value="childNodes" />
+			</property>
+		</properties>
 	</rule>
 
 	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -131,8 +148,11 @@
 	<!-- Namespacing required for classes. -->
 	<rule ref="PSR1.Classes.ClassDeclaration" />
 
-	<!-- Declare symbols or run code, but not both. -->
-	<rule ref="PSR1.Files.SideEffects" />
+	<!--
+	PSR1.Files.SideEffects is deliberately not enabled: every file carries
+	the WordPress-conventional `if ( ! defined( 'ABSPATH' ) ) exit;` guard,
+	which the sniff counts as a side effect alongside symbol declarations.
+	-->
 
 	<!-- Namespacing of `use` statements. -->
 	<rule ref="PSR2.Namespaces.UseDeclaration">

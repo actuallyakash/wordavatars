@@ -10,6 +10,8 @@
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wordavatars
+ *
+ * @package WordAvatars
  */
 
 declare(strict_types=1);
@@ -24,14 +26,14 @@ define( 'WORDAVATARS_DIR', __DIR__ );
 define( 'WORDAVATARS_SCHEMA_VERSION', 1 );
 
 spl_autoload_register(
-	function ( string $class ): void {
+	function ( string $class_name ): void {
 		$prefix = 'WordAvatars\\';
 
-		if ( ! str_starts_with( $class, $prefix ) ) {
+		if ( ! str_starts_with( $class_name, $prefix ) ) {
 			return;
 		}
 
-		$relative = substr( $class, strlen( $prefix ) );
+		$relative = substr( $class_name, strlen( $prefix ) );
 		$path     = WORDAVATARS_DIR . '/src/' . str_replace( '\\', '/', $relative ) . '.php';
 
 		if ( file_exists( $path ) ) {
