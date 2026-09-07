@@ -44,11 +44,13 @@ final class Renderer {
 	/**
 	 * Short-circuits get_avatar() with a WordAvatars <img> tag.
 	 *
-	 * @param string               $avatar      Avatar HTML from earlier filters.
+	 * @param string|null          $avatar      Avatar HTML from earlier filters. WordPress core passes
+	 *                                          null by default — pre_get_avatar has no prior value until
+	 *                                          another plugin short-circuits it first.
 	 * @param mixed                $id_or_email User identifier WordPress passed in.
 	 * @param array<string, mixed> $args        Avatar display arguments.
 	 */
-	public function filter_avatar_html( string $avatar, mixed $id_or_email, array $args ): string {
+	public function filter_avatar_html( ?string $avatar, mixed $id_or_email, array $args ): ?string {
 		$url = $this->resolve_url( $id_or_email );
 
 		if ( null === $url ) {
