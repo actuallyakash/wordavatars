@@ -58,7 +58,7 @@ final class Settings {
 
 		add_settings_field(
 			'wordavatars_enabled',
-			__( 'Avatar replacement', 'wordavatars' ),
+			__( 'Avatars', 'wordavatars' ),
 			[ $this, 'render_enabled_field' ],
 			'wordavatars',
 			'wordavatars_main'
@@ -73,10 +73,10 @@ final class Settings {
 		?>
 		<label>
 			<input type="checkbox" name="<?php echo esc_attr( self::OPTION_KEY ); ?>[enabled]" value="1" <?php checked( $settings['enabled'] ); ?> />
-			<?php esc_html_e( 'Enable avatar replacement', 'wordavatars' ); ?>
+			<?php esc_html_e( 'Enable WordAvatars', 'wordavatars' ); ?>
 		</label>
 		<p class="description">
-			<?php esc_html_e( 'Replace Gravatar site-wide with WordAvatars for all users. Users without a custom avatar see a private, locally-generated identicon instead of contacting Gravatar.', 'wordavatars' ); ?>
+			<?php esc_html_e( 'Serve avatars from your own site instead of Gravatar. Users can design their own — everyone else gets one generated from their email.', 'wordavatars' ); ?>
 		</p>
 		<?php
 	}
