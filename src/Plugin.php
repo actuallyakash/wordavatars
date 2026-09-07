@@ -27,6 +27,12 @@ final class Plugin {
 
 		add_action( 'plugins_loaded', [ self::class, 'load_textdomain' ] );
 
+		( new \WordAvatars\Settings() )->register();
+
+		if ( ! \WordAvatars\Settings::is_enabled() ) {
+			return;
+		}
+
 		$registry = new \WordAvatars\Theme\Registry();
 
 		( new \WordAvatars\Endpoint\SvgEndpoint( $registry ) )->register();
@@ -63,6 +69,10 @@ final class Plugin {
 	public static function activate(): void {
 		if ( false === get_option( 'wordavatars_db_version' ) ) {
 			add_option( 'wordavatars_db_version', 1 );
+		}
+
+		if ( false === get_option( 'wordavatars_settings' ) ) {
+			add_option( 'wordavatars_settings', [ 'enabled' => false ] );
 		}
 
 		// init has already fired by the time the activation hook runs, so the
