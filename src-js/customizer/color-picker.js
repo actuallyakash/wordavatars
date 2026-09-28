@@ -16,6 +16,7 @@ export function renderColorPicker( container, theme, config, onSelect ) {
 			button.style.backgroundColor = hex;
 			button.setAttribute( 'aria-label', `${ meta.label }: ${ hex }` );
 			button.setAttribute( 'aria-pressed', String( config.colors[ key ] === hex ) );
+			button.dataset.focusKey = `color:${ key }:${ hex }`;
 			button.addEventListener( 'click', () => onSelect( key, hex ) );
 			group.appendChild( button );
 		} );

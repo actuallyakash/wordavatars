@@ -12,6 +12,7 @@ export function renderThemePicker( container, themes, currentSlug, labelId, onSw
 		button.className = 'wordavatars-customizer__segment';
 		button.textContent = theme.name;
 		button.setAttribute( 'aria-pressed', String( theme.slug === currentSlug ) );
+		button.dataset.focusKey = `theme:${ theme.slug }`;
 		button.addEventListener( 'click', () => {
 			if ( theme.slug !== currentSlug ) {
 				onSwitch( theme.slug );

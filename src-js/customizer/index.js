@@ -4,6 +4,7 @@ import { composeSvg } from './svg-composer.js';
 import { renderPartPicker } from './part-picker.js';
 import { renderColorPicker } from './color-picker.js';
 import { renderThemePicker } from './theme-picker.js';
+import { renderCategoryTabs } from './category-tabs.js';
 import '../styles/customizer.css';
 
 let mountCount = 0;
@@ -20,7 +21,8 @@ export async function mount( element ) {
 	header.className = 'wordavatars-customizer__header';
 	root.appendChild( header );
 
-	const artStyleLabelId = `wordavatars-art-style-${ ++mountCount }`;
+	const idPrefix = `wordavatars-${ ++mountCount }`;
+	const artStyleLabelId = `${ idPrefix }-art-style`;
 	const artStyleLabel = document.createElement( 'span' );
 	artStyleLabel.className = 'wordavatars-customizer__header-label';
 	artStyleLabel.id = artStyleLabelId;
@@ -39,6 +41,10 @@ export async function mount( element ) {
 	stage.className = 'wordavatars-customizer__stage';
 	root.appendChild( stage );
 
+	const tabsContainer = document.createElement( 'div' );
+	tabsContainer.className = 'wordavatars-customizer__tabs';
+	stage.appendChild( tabsContainer );
+
 	const preview = document.createElement( 'div' );
 	preview.className = 'wordavatars-customizer__preview';
 	stage.appendChild( preview );
@@ -50,12 +56,15 @@ export async function mount( element ) {
 
 	const panel = document.createElement( 'div' );
 	panel.className = 'wordavatars-customizer__panel';
+	panel.id = `${ idPrefix }-panel`;
+	panel.setAttribute( 'role', 'tabpanel' );
 	root.appendChild( panel );
 
 	const partPickerContainer = document.createElement( 'div' );
 	panel.appendChild( partPickerContainer );
 
 	const colorPickerContainer = document.createElement( 'div' );
+	colorPickerContainer.className = 'wordavatars-customizer__colors';
 	panel.appendChild( colorPickerContainer );
 
 	const footer = document.createElement( 'div' );
@@ -83,17 +92,37 @@ export async function mount( element ) {
 		mode,
 		theme,
 		shellText,
+		activeType: Object.keys( theme.parts )[ 0 ],
 		config: me.config,
 		source: me.source,
 		saving: false,
 	} );
 
+	// Every render rebuilds the controls, so focus is carried over by a stable key.
+	let pendingFocusKey = null;
+	let updateTabArrows = () => {};
+
+	new ResizeObserver( () => updateTabArrows() ).observe( tabsContainer );
+
 	function render() {
-		const { theme: currentTheme, shellText: currentShell, config } = state.get();
+		const { theme: currentTheme, shellText: currentShell, config, activeType } = state.get();
+
+		const focused = root.contains( document.activeElement ) ? document.activeElement.dataset.focusKey : undefined;
+		const focusKey = pendingFocusKey ?? focused;
+		pendingFocusKey = null;
 
 		preview.innerHTML = composeSvg( currentShell, currentTheme, config );
 
-		renderPartPicker( partPickerContainer, currentTheme, config, ( type, value ) => {
+		updateTabArrows = renderCategoryTabs( tabsContainer, currentTheme, activeType, idPrefix, ( type, moveFocus ) => {
+			if ( moveFocus ) {
+				pendingFocusKey = `tab:${ type }`;
+			}
+			state.set( { activeType: type } );
+		} );
+
+		panel.setAttribute( 'aria-labelledby', `${ idPrefix }-tab-${ activeType }` );
+
+		renderPartPicker( partPickerContainer, currentTheme, activeType, config, idPrefix, ( type, value ) => {
 			state.set( { config: { ...config, parts: { ...config.parts, [ type ]: value } } } );
 		} );
 
@@ -118,9 +147,14 @@ export async function mount( element ) {
 			state.set( {
 				theme: newTheme,
 				shellText: newShellText,
+				activeType: Object.keys( newTheme.parts )[ 0 ],
 				config: { version: config.version, theme: slug, parts: defaultParts, colors: defaultColors },
 			} );
 		} );
+
+		if ( focusKey ) {
+			root.querySelector( `[data-focus-key="${ CSS.escape( focusKey ) }"]` )?.focus( { preventScroll: true } );
+		}
 	}
 
 	saveButton.addEventListener( 'click', async () => {

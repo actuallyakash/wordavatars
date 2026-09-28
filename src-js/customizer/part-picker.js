@@ -1,24 +1,33 @@
-export function renderPartPicker( container, theme, config, onSelect ) {
+export function renderPartPicker( container, theme, type, config, idPrefix, onSelect ) {
 	container.innerHTML = '';
 
-	for ( const [ type, meta ] of Object.entries( theme.parts ) ) {
-		const group = document.createElement( 'fieldset' );
-		group.className = 'wordavatars-customizer__part-group';
+	const meta = theme.parts[ type ];
+	const titleId = `${ idPrefix }-section-title`;
 
-		const legend = document.createElement( 'legend' );
-		legend.textContent = meta.label;
-		group.appendChild( legend );
+	const header = document.createElement( 'div' );
+	header.className = 'wordavatars-customizer__section-header';
 
-		for ( const value of Object.keys( meta.values ) ) {
-			const button = document.createElement( 'button' );
-			button.type = 'button';
-			button.className = 'wordavatars-customizer__part-option';
-			button.textContent = value;
-			button.setAttribute( 'aria-pressed', String( config.parts[ type ] === value ) );
-			button.addEventListener( 'click', () => onSelect( type, value ) );
-			group.appendChild( button );
-		}
+	const title = document.createElement( 'h3' );
+	title.className = 'wordavatars-customizer__section-title';
+	title.id = titleId;
+	title.textContent = meta.label;
+	header.appendChild( title );
 
-		container.appendChild( group );
+	const options = document.createElement( 'div' );
+	options.className = 'wordavatars-customizer__options';
+	options.setAttribute( 'role', 'group' );
+	options.setAttribute( 'aria-labelledby', titleId );
+
+	for ( const value of Object.keys( meta.values ) ) {
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'wordavatars-customizer__part-option';
+		button.textContent = value;
+		button.setAttribute( 'aria-pressed', String( config.parts[ type ] === value ) );
+		button.dataset.focusKey = `part:${ type }:${ value }`;
+		button.addEventListener( 'click', () => onSelect( type, value ) );
+		options.appendChild( button );
 	}
+
+	container.append( header, options );
 }

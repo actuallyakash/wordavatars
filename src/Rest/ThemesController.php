@@ -81,13 +81,21 @@ final class ThemesController extends WP_REST_Controller {
 	 * @param WP_REST_Request $request Current request.
 	 */
 	public function get_theme_list( WP_REST_Request $request ): WP_REST_Response {
+		$default_slug = $this->registry->default_slug();
+		$themes       = array_values( $this->registry->all() );
+
+		usort(
+			$themes,
+			static fn ( Theme $a, Theme $b ): int => (int) ( $b->slug() === $default_slug ) - (int) ( $a->slug() === $default_slug )
+		);
+
 		$items = array_map(
 			static fn ( Theme $theme ): array => [
 				'slug'        => $theme->slug(),
 				'name'        => $theme->name(),
 				'description' => $theme->description(),
 			],
-			array_values( $this->registry->all() )
+			$themes
 		);
 
 		return new WP_REST_Response( $items );
