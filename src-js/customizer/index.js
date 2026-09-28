@@ -6,6 +6,8 @@ import { renderColorPicker } from './color-picker.js';
 import { renderThemePicker } from './theme-picker.js';
 import '../styles/customizer.css';
 
+let mountCount = 0;
+
 export async function mount( element ) {
 	const { __ } = window.wp.i18n;
 	const mode = element.dataset.mode || 'profile';
@@ -14,30 +16,63 @@ export async function mount( element ) {
 	root.className = 'wordavatars-customizer';
 	element.appendChild( root );
 
+	const header = document.createElement( 'div' );
+	header.className = 'wordavatars-customizer__header';
+	root.appendChild( header );
+
+	const artStyleLabelId = `wordavatars-art-style-${ ++mountCount }`;
+	const artStyleLabel = document.createElement( 'span' );
+	artStyleLabel.className = 'wordavatars-customizer__header-label';
+	artStyleLabel.id = artStyleLabelId;
+	artStyleLabel.textContent = __( 'Art style', 'wordavatars' );
+	header.appendChild( artStyleLabel );
+
 	const themePickerContainer = document.createElement( 'div' );
-	root.appendChild( themePickerContainer );
+	header.appendChild( themePickerContainer );
+
+	const themeNote = document.createElement( 'span' );
+	themeNote.className = 'wordavatars-customizer__header-note';
+	themeNote.textContent = __( 'Switching styles resets your choices', 'wordavatars' );
+	header.appendChild( themeNote );
+
+	const stage = document.createElement( 'div' );
+	stage.className = 'wordavatars-customizer__stage';
+	root.appendChild( stage );
 
 	const preview = document.createElement( 'div' );
 	preview.className = 'wordavatars-customizer__preview';
-	root.appendChild( preview );
+	stage.appendChild( preview );
+
+	const previewBadge = document.createElement( 'span' );
+	previewBadge.className = 'wordavatars-customizer__preview-badge';
+	previewBadge.textContent = __( 'Live preview', 'wordavatars' );
+	stage.appendChild( previewBadge );
+
+	const panel = document.createElement( 'div' );
+	panel.className = 'wordavatars-customizer__panel';
+	root.appendChild( panel );
 
 	const partPickerContainer = document.createElement( 'div' );
-	root.appendChild( partPickerContainer );
+	panel.appendChild( partPickerContainer );
 
 	const colorPickerContainer = document.createElement( 'div' );
-	root.appendChild( colorPickerContainer );
+	panel.appendChild( colorPickerContainer );
 
-	const saveButton = document.createElement( 'button' );
-	saveButton.type = 'button';
-	saveButton.className = 'wordavatars-customizer__save';
-	saveButton.textContent = __( 'Save avatar', 'wordavatars' );
-	root.appendChild( saveButton );
+	const footer = document.createElement( 'div' );
+	footer.className = 'wordavatars-customizer__footer';
+	root.appendChild( footer );
 
 	const status = document.createElement( 'div' );
 	status.className = 'wordavatars-customizer__status';
 	status.setAttribute( 'role', 'status' );
 	status.setAttribute( 'aria-live', 'polite' );
-	root.appendChild( status );
+	footer.appendChild( status );
+
+	const saveButton = document.createElement( 'button' );
+	saveButton.type = 'button';
+	saveButton.className = 'wordavatars-customizer__save';
+	saveButton.textContent = __( 'Save avatar', 'wordavatars' );
+	footer.appendChild( saveButton );
 
 	const me = await window.wp.apiFetch( { path: '/wordavatars/v1/me' } );
 	const theme = await loadTheme( me.config.theme );
@@ -66,7 +101,7 @@ export async function mount( element ) {
 			state.set( { config: { ...config, colors: { ...config.colors, [ key ]: hex } } } );
 		} );
 
-		renderThemePicker( themePickerContainer, themeList, currentTheme.slug, async ( slug ) => {
+		renderThemePicker( themePickerContainer, themeList, currentTheme.slug, artStyleLabelId, async ( slug ) => {
 			const newTheme = await loadTheme( slug );
 			const newShellText = await fetch( newTheme.shellUrl ).then( ( r ) => r.text() );
 

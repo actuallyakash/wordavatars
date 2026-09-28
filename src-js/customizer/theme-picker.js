@@ -1,20 +1,24 @@
-export function renderThemePicker( container, themes, currentSlug, onSwitch ) {
-	const { __ } = window.wp.i18n;
-
+export function renderThemePicker( container, themes, currentSlug, labelId, onSwitch ) {
 	container.innerHTML = '';
 
-	const select = document.createElement( 'select' );
-	select.className = 'wordavatars-customizer__theme-picker';
-	select.setAttribute( 'aria-label', __( 'Avatar theme', 'wordavatars' ) );
+	const group = document.createElement( 'div' );
+	group.className = 'wordavatars-customizer__segmented';
+	group.setAttribute( 'role', 'group' );
+	group.setAttribute( 'aria-labelledby', labelId );
 
 	themes.forEach( ( theme ) => {
-		const option = document.createElement( 'option' );
-		option.value = theme.slug;
-		option.textContent = theme.name;
-		option.selected = theme.slug === currentSlug;
-		select.appendChild( option );
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'wordavatars-customizer__segment';
+		button.textContent = theme.name;
+		button.setAttribute( 'aria-pressed', String( theme.slug === currentSlug ) );
+		button.addEventListener( 'click', () => {
+			if ( theme.slug !== currentSlug ) {
+				onSwitch( theme.slug );
+			}
+		} );
+		group.appendChild( button );
 	} );
 
-	select.addEventListener( 'change', () => onSwitch( select.value ) );
-	container.appendChild( select );
+	container.appendChild( group );
 }
