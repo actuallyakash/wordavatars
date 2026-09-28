@@ -1,13 +1,16 @@
 const { __ } = window.wp.i18n;
 const { registerBlockType } = window.wp.blocks;
+const { useBlockProps } = window.wp.blockEditor;
 const { createElement } = window.wp.element;
 
 registerBlockType( 'wordavatars/customizer', {
 	edit() {
+		const blockProps = useBlockProps( { className: 'wordavatars-block-placeholder' } );
+
 		return createElement(
 			'div',
-			{ className: 'wordavatars-block-placeholder' },
-			__( 'Avatar Customizer — visible to logged-in viewers on the front end.', 'wordavatars' )
+			blockProps,
+			__( 'WordAvatars — visible to logged-in viewers on the front end.', 'wordavatars' )
 		);
 	},
 	save() {

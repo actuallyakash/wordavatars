@@ -15,7 +15,7 @@ function emitBlockEditAssetPhp() {
 				type: 'asset',
 				fileName: 'block-edit.asset.php',
 				source:
-					"<?php\n\nreturn [\n\t'dependencies' => [ 'wp-blocks', 'wp-element', 'wp-i18n' ],\n\t'version'      => '" +
+					"<?php\n\nreturn [\n\t'dependencies' => [ 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-i18n' ],\n\t'version'      => '" +
 					pkg.version +
 					"',\n];\n",
 			} );

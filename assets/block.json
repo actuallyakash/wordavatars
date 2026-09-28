@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "wordavatars/customizer",
-	"title": "Avatar Customizer",
+	"title": "WordAvatars Customizer",
 	"category": "widgets",
 	"icon": "admin-users",
 	"description": "Lets logged-in visitors design their own avatar.",
