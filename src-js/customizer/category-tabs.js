@@ -2,7 +2,7 @@ import { categoryIcon } from './icons.js';
 
 const KEY_STEPS = { ArrowRight: 1, ArrowLeft: -1 };
 
-export function renderCategoryTabs( container, theme, activeType, idPrefix, onSelect ) {
+export function renderCategoryTabs( container, tabs, activeType, idPrefix, onSelect ) {
 	const { __ } = window.wp.i18n;
 
 	// Rebuilding the row would otherwise reset its scroll position on every click.
@@ -11,14 +11,14 @@ export function renderCategoryTabs( container, theme, activeType, idPrefix, onSe
 
 	container.innerHTML = '';
 
-	const types = Object.keys( theme.parts );
+	const types = tabs.map( ( tab ) => tab.key );
 
 	const tablist = document.createElement( 'div' );
 	tablist.className = 'wordavatars-customizer__tablist';
 	tablist.setAttribute( 'role', 'tablist' );
 	tablist.setAttribute( 'aria-label', __( 'Avatar parts', 'wordavatars' ) );
 
-	types.forEach( ( type ) => {
+	tabs.forEach( ( { key: type, label: text } ) => {
 		const selected = type === activeType;
 		const tab = document.createElement( 'button' );
 		tab.type = 'button';
@@ -31,7 +31,7 @@ export function renderCategoryTabs( container, theme, activeType, idPrefix, onSe
 		tab.dataset.focusKey = `tab:${ type }`;
 
 		const label = document.createElement( 'span' );
-		label.textContent = theme.parts[ type ].label;
+		label.textContent = text;
 		tab.append( categoryIcon( type ), label );
 
 		tab.addEventListener( 'click', () => onSelect( type, false ) );

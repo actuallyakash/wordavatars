@@ -1,4 +1,6 @@
-export function renderPartPicker( container, theme, type, config, idPrefix, onSelect ) {
+import { createColorField } from './color-picker.js';
+
+export function renderPartPicker( container, theme, type, config, idPrefix, onSelect, onColorSelect ) {
 	container.innerHTML = '';
 
 	const meta = theme.parts[ type ];
@@ -12,6 +14,12 @@ export function renderPartPicker( container, theme, type, config, idPrefix, onSe
 	title.id = titleId;
 	title.textContent = meta.label;
 	header.appendChild( title );
+
+	if ( meta.reapplyColor ) {
+		header.appendChild(
+			createColorField( meta.reapplyColor, theme.colors[ meta.reapplyColor ], config, idPrefix, onColorSelect )
+		);
+	}
 
 	const options = document.createElement( 'div' );
 	options.className = 'wordavatars-customizer__options';

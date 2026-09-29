@@ -2,12 +2,21 @@ import { createState } from './state.js';
 import { loadTheme, loadThemeList } from './theme-loader.js';
 import { composeSvg } from './svg-composer.js';
 import { renderPartPicker } from './part-picker.js';
-import { renderColorPicker } from './color-picker.js';
+import { renderPalette } from './color-picker.js';
 import { renderThemePicker } from './theme-picker.js';
 import { renderCategoryTabs } from './category-tabs.js';
 import '../styles/customizer.css';
 
 let mountCount = 0;
+
+const PALETTE_TAB = 'palette';
+
+// Colours not bound to a part (e.g. background, skin) live on their own tab.
+function paletteKeys( theme ) {
+	const bound = new Set( Object.values( theme.parts ).map( ( meta ) => meta.reapplyColor ) );
+
+	return Object.keys( theme.colors ).filter( ( key ) => ! bound.has( key ) );
+}
 
 export async function mount( element ) {
 	const { __ } = window.wp.i18n;
@@ -60,12 +69,8 @@ export async function mount( element ) {
 	panel.setAttribute( 'role', 'tabpanel' );
 	root.appendChild( panel );
 
-	const partPickerContainer = document.createElement( 'div' );
-	panel.appendChild( partPickerContainer );
-
-	const colorPickerContainer = document.createElement( 'div' );
-	colorPickerContainer.className = 'wordavatars-customizer__colors';
-	panel.appendChild( colorPickerContainer );
+	const panelContent = document.createElement( 'div' );
+	panel.appendChild( panelContent );
 
 	const footer = document.createElement( 'div' );
 	footer.className = 'wordavatars-customizer__footer';
@@ -113,7 +118,14 @@ export async function mount( element ) {
 
 		preview.innerHTML = composeSvg( currentShell, currentTheme, config );
 
-		updateTabArrows = renderCategoryTabs( tabsContainer, currentTheme, activeType, idPrefix, ( type, moveFocus ) => {
+		const unboundColors = paletteKeys( currentTheme );
+		const tabs = Object.entries( currentTheme.parts ).map( ( [ key, meta ] ) => ( { key, label: meta.label } ) );
+
+		if ( unboundColors.length ) {
+			tabs.push( { key: PALETTE_TAB, label: __( 'Palette', 'wordavatars' ) } );
+		}
+
+		updateTabArrows = renderCategoryTabs( tabsContainer, tabs, activeType, idPrefix, ( type, moveFocus ) => {
 			if ( moveFocus ) {
 				pendingFocusKey = `tab:${ type }`;
 			}
@@ -122,13 +134,25 @@ export async function mount( element ) {
 
 		panel.setAttribute( 'aria-labelledby', `${ idPrefix }-tab-${ activeType }` );
 
-		renderPartPicker( partPickerContainer, currentTheme, activeType, config, idPrefix, ( type, value ) => {
-			state.set( { config: { ...config, parts: { ...config.parts, [ type ]: value } } } );
-		} );
-
-		renderColorPicker( colorPickerContainer, currentTheme, config, ( key, hex ) => {
+		const selectColor = ( key, hex ) => {
 			state.set( { config: { ...config, colors: { ...config.colors, [ key ]: hex } } } );
-		} );
+		};
+
+		if ( PALETTE_TAB === activeType ) {
+			renderPalette( panelContent, currentTheme, unboundColors, config, idPrefix, __( 'Palette', 'wordavatars' ), selectColor );
+		} else {
+			renderPartPicker(
+				panelContent,
+				currentTheme,
+				activeType,
+				config,
+				idPrefix,
+				( type, value ) => {
+					state.set( { config: { ...config, parts: { ...config.parts, [ type ]: value } } } );
+				},
+				selectColor
+			);
+		}
 
 		renderThemePicker( themePickerContainer, themeList, currentTheme.slug, artStyleLabelId, async ( slug ) => {
 			const newTheme = await loadTheme( slug );

@@ -54,7 +54,7 @@
     "colors": {
         "circle-color": {
             "label": "Circle Color",
-            "default": "#bbaadd",
+            "default": "#BBAADD",
             "swatches": [
                 ["#FF0000", "#0000FF", "#FF6347", "#BBAADD"],
                 ["#BADA33", "#B000B5", "#A9FF47", "#DA8A12"]
@@ -62,7 +62,7 @@
         },
         "hair-color": {
             "label": "Hair Color",
-            "default": "#28354B",
+            "default": "#262E33",
             "swatches": [
                 ["#FFFFB1", "#FF5C5C", "#FFFFFF", "#FF488E"],
                 ["#E6E6E6", "#25557C", "#5199E4", "#FFAFB9"],
@@ -72,7 +72,7 @@
         },
         "beard-color": {
             "label": "Beard Color",
-            "default": "#4a312c",
+            "default": "#4A312C",
             "swatches": [
                 ["#A55728", "#C93305", "#4A312C", "#724133"],
                 ["#ECDCBF", "#2C1B18", "#D6B370", "#B58143"]
@@ -80,7 +80,7 @@
         },
         "cloth-color": {
             "label": "Cloth Color",
-            "default": "#3a4c5a",
+            "default": "#3C4F5C",
             "swatches": [
                 ["#A7FFC4", "#FFDEB5", "#B1E2FF", "#262E33"],
                 ["#FF5C5C", "#3C4F5C", "#FFFFB1", "#FFFFFF"],
@@ -90,7 +90,7 @@
         },
         "skin-color": {
             "label": "Skin Color",
-            "default": "#edb98a",
+            "default": "#EDB98A",
             "swatches": [
                 ["#EDB98A", "#FD9841", "#614335", "#D08B5B"],
                 ["#AE5D29", "#F8D25C", "#FFDBB4"]
