@@ -4,7 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "check:svg": "php bin/check-theme-svgs.php"
     },
     "devDependencies": {
         "vite": "^5.4.0"
