@@ -127,9 +127,15 @@ final class Settings {
 	 * @return array{enabled: bool}
 	 */
 	private static function get_settings(): array {
-		$stored = get_option( self::OPTION_KEY, [] );
+		$stored   = get_option( self::OPTION_KEY, [] );
+		$stored   = is_array( $stored ) ? $stored : [];
+		$defaults = self::defaults();
 
-		return array_merge( self::defaults(), is_array( $stored ) ? $stored : [] );
+		// The option can be written without the sanitize callback (WP-CLI, imports),
+		// so values are cast here rather than trusted: a string would fatal under strict_types.
+		return [
+			'enabled' => array_key_exists( 'enabled', $stored ) ? (bool) $stored['enabled'] : $defaults['enabled'],
+		];
 	}
 
 	/**
