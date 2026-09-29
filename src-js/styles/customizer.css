@@ -453,8 +453,58 @@
 }
 
 .wordavatars-customizer .wordavatars-customizer__status {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--wordavatars-text-muted);
 	font-size: 12px;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status:empty {
+	display: none;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status[data-tone="pending"]::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #f59e0b;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status[data-tone="success"] {
+	color: #047857;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status[data-tone="success"]::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23047857' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status[data-tone="error"] {
+	padding: 6px 12px;
+	border: 1px solid #fecaca;
+	border-radius: 10px;
+	background: #fef2f2;
+	color: #b91c1c;
+	font-weight: 500;
+}
+
+.wordavatars-customizer .wordavatars-customizer__status[data-tone="error"]::before {
+	content: "!";
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 16px;
+	height: 16px;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+	font-size: 11px;
+	font-weight: 700;
+	line-height: 1;
 }
 
 .wordavatars-customizer .wordavatars-customizer__save {
@@ -471,7 +521,36 @@
 	background: var(--wordavatars-accent-hover);
 }
 
-.wordavatars-customizer .wordavatars-customizer__save:disabled {
+.wordavatars-customizer .wordavatars-customizer__save[aria-disabled="true"] {
+	background: var(--wordavatars-accent);
 	opacity: 0.75;
-	cursor: not-allowed;
+	cursor: progress;
+}
+
+.wordavatars-customizer .wordavatars-customizer__save.is-busy {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.wordavatars-customizer .wordavatars-customizer__save.is-busy::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border: 2px solid rgba(255, 255, 255, 0.4);
+	border-top-color: #ffffff;
+	border-radius: 50%;
+	animation: wordavatars-spin 0.8s linear infinite;
+}
+
+@keyframes wordavatars-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wordavatars-customizer .wordavatars-customizer__save.is-busy::before {
+		animation: none;
+	}
 }

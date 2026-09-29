@@ -11,6 +11,27 @@ let mountCount = 0;
 
 const PALETTE_TAB = 'palette';
 
+// Key order differs between configs built by the server and by the widget.
+function canonical( value ) {
+	if ( Array.isArray( value ) ) {
+		return value.map( canonical );
+	}
+
+	if ( value && 'object' === typeof value ) {
+		return Object.fromEntries(
+			Object.keys( value )
+				.sort()
+				.map( ( key ) => [ key, canonical( value[ key ] ) ] )
+		);
+	}
+
+	return value;
+}
+
+function sameConfig( a, b ) {
+	return JSON.stringify( canonical( a ) ) === JSON.stringify( canonical( b ) );
+}
+
 // Colours not bound to a part (e.g. background, skin) live on their own tab.
 function paletteKeys( theme ) {
 	const bound = new Set( Object.values( theme.parts ).map( ( meta ) => meta.reapplyColor ) );
@@ -100,7 +121,9 @@ export async function mount( element ) {
 		activeType: Object.keys( theme.parts )[ 0 ],
 		config: me.config,
 		source: me.source,
+		savedConfig: me.config,
 		saving: false,
+		failedConfig: null,
 	} );
 
 	// Every render rebuilds the controls, so focus is carried over by a stable key.
@@ -177,28 +200,75 @@ export async function mount( element ) {
 			} );
 		} );
 
+		renderSaveState();
+
 		if ( focusKey ) {
 			root.querySelector( `[data-focus-key="${ CSS.escape( focusKey ) }"]` )?.focus( { preventScroll: true } );
 		}
 	}
 
+	function renderSaveState() {
+		const { config, savedConfig, source, saving, failedConfig } = state.get();
+		const failed = null !== failedConfig && sameConfig( config, failedConfig );
+
+		let message = '';
+		let tone = '';
+
+		if ( saving ) {
+			message = __( 'Saving your avatar…', 'wordavatars' );
+		} else if ( failed ) {
+			message = __( "Couldn't save your avatar. Please try again.", 'wordavatars' );
+			tone = 'error';
+		} else if ( ! sameConfig( config, savedConfig ) ) {
+			message = __( 'Unsaved changes', 'wordavatars' );
+			tone = 'pending';
+		} else if ( 'saved' === source ) {
+			message = __( 'All changes saved', 'wordavatars' );
+			tone = 'success';
+		}
+
+		// Only touch the live region when the text changes, so it isn't re-announced on every click.
+		if ( status.textContent !== message ) {
+			status.textContent = message;
+		}
+		status.dataset.tone = tone;
+
+		if ( saving ) {
+			saveButton.textContent = __( 'Saving…', 'wordavatars' );
+		} else if ( failed ) {
+			saveButton.textContent = __( 'Retry save', 'wordavatars' );
+		} else {
+			saveButton.textContent = __( 'Save avatar', 'wordavatars' );
+		}
+		saveButton.classList.toggle( 'is-busy', saving );
+
+		// aria-disabled rather than disabled, so keyboard focus stays on the button.
+		if ( saving ) {
+			saveButton.setAttribute( 'aria-disabled', 'true' );
+		} else {
+			saveButton.removeAttribute( 'aria-disabled' );
+		}
+	}
+
 	saveButton.addEventListener( 'click', async () => {
+		if ( state.get().saving ) {
+			return;
+		}
+
+		const sentConfig = state.get().config;
 		state.set( { saving: true } );
-		saveButton.disabled = true;
 
 		try {
 			const response = await window.wp.apiFetch( {
 				path: '/wordavatars/v1/me',
 				method: 'PUT',
-				data: state.get().config,
+				data: sentConfig,
 			} );
-			state.set( { saving: false, source: response.source } );
-			status.textContent = __( 'Avatar saved.', 'wordavatars' );
+			state.set( { saving: false, source: response.source, savedConfig: sentConfig, failedConfig: null } );
 		} catch ( error ) {
-			state.set( { saving: false } );
-			status.textContent = __( 'Could not save avatar. Please try again.', 'wordavatars' );
-		} finally {
-			saveButton.disabled = false;
+			// eslint-disable-next-line no-console
+			console.error( 'WordAvatars: saving the avatar failed.', error );
+			state.set( { saving: false, failedConfig: sentConfig } );
 		}
 	} );
 
