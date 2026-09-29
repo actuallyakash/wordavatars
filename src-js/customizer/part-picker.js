@@ -1,6 +1,19 @@
 import { createColorField } from './color-picker.js';
+import { thumbnailOptions, thumbnailUrl } from './thumbnails.js';
 
-export function renderPartPicker( container, theme, type, config, idPrefix, onSelect, onColorSelect ) {
+function optionLabel( value ) {
+	const { __ } = window.wp.i18n;
+
+	if ( 'blank' === value ) {
+		return __( 'None', 'wordavatars' );
+	}
+
+	const words = value.replace( /[-_]+/g, ' ' );
+
+	return words.charAt( 0 ).toUpperCase() + words.slice( 1 );
+}
+
+export function renderPartPicker( container, theme, shellText, type, config, idPrefix, onSelect, onColorSelect ) {
 	container.innerHTML = '';
 
 	const meta = theme.parts[ type ];
@@ -26,14 +39,32 @@ export function renderPartPicker( container, theme, type, config, idPrefix, onSe
 	options.setAttribute( 'role', 'group' );
 	options.setAttribute( 'aria-labelledby', titleId );
 
+	const thumbnail = thumbnailOptions( shellText, theme, type );
+
 	for ( const value of Object.keys( meta.values ) ) {
+		const label = optionLabel( value );
+
 		const button = document.createElement( 'button' );
 		button.type = 'button';
-		button.className = 'wordavatars-customizer__part-option';
-		button.textContent = value;
+		button.className = 'wordavatars-customizer__tile';
+		button.title = label;
 		button.setAttribute( 'aria-pressed', String( config.parts[ type ] === value ) );
 		button.dataset.focusKey = `part:${ type }:${ value }`;
 		button.addEventListener( 'click', () => onSelect( type, value ) );
+
+		const thumb = document.createElement( 'span' );
+		thumb.className = 'wordavatars-customizer__tile-thumb';
+
+		const image = document.createElement( 'img' );
+		image.alt = '';
+		image.src = thumbnailUrl( shellText, theme, type, value, config, thumbnail );
+		thumb.appendChild( image );
+
+		const text = document.createElement( 'span' );
+		text.className = 'wordavatars-customizer__tile-label';
+		text.textContent = label;
+
+		button.append( thumb, text );
 		options.appendChild( button );
 	}
 

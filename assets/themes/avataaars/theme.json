@@ -12,43 +12,50 @@
             "label": "Top",
             "elementId": "topElement",
             "inputName": "topOps",
-            "reapplyColor": "hair-color"
+            "reapplyColor": "hair-color",
+            "thumbnail": "22 -6 220 220"
         },
         "accessories": {
             "label": "Accessories",
             "elementId": "accessoryElement",
             "inputName": "accessoriesOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "57 38 151 151"
         },
         "clothes": {
             "label": "Clothes",
             "elementId": "clothElement",
             "inputName": "clothesOps",
-            "reapplyColor": "cloth-color"
+            "reapplyColor": "cloth-color",
+            "thumbnail": "26 126 211 211"
         },
         "beards": {
             "label": "Beard",
             "elementId": "beardElement",
             "inputName": "beardOps",
-            "reapplyColor": "beard-color"
+            "reapplyColor": "beard-color",
+            "thumbnail": "63 88 140 140"
         },
         "eyes": {
             "label": "Eyes",
             "elementId": "eyeElement",
             "inputName": "eyesOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "83 68 97 97"
         },
         "eyebrows": {
             "label": "Eyebrows",
             "elementId": "eyebrowElement",
             "inputName": "eyebrowOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "76 38 111 111"
         },
         "mouths": {
             "label": "Mouth",
             "elementId": "mouthElement",
             "inputName": "mouthOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "79 106 106 106"
         }
     },
     "colors": {

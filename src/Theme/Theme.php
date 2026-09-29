@@ -111,13 +111,13 @@ final class Theme {
 	/**
 	 * Part definitions keyed by part type.
 	 *
-	 * @return array<string, array{label: string, elementId: string, reapplyColor: string|null}>
+	 * @return array<string, array{label: string, elementId: string, reapplyColor: string|null, thumbnail?: string}>
 	 */
 	public function parts(): array {
 		/**
 		 * Trusted plugin-shipped manifest shape.
 		 *
-		 * @var array<string, array{label: string, elementId: string, reapplyColor: string|null}> $parts
+		 * @var array<string, array{label: string, elementId: string, reapplyColor: string|null, thumbnail?: string}> $parts
 		 */
 		$parts = $this->data['parts'] ?? [];
 

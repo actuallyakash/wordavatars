@@ -144,6 +144,7 @@ export async function mount( element ) {
 			renderPartPicker(
 				panelContent,
 				currentTheme,
+				currentShell,
 				activeType,
 				config,
 				idPrefix,

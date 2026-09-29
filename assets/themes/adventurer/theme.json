@@ -12,43 +12,50 @@
             "label": "Hair",
             "elementId": "hairElement",
             "inputName": "hairOps",
-            "reapplyColor": "hair-color"
+            "reapplyColor": "hair-color",
+            "thumbnail": "180 60 720 720"
         },
         "eyes": {
             "label": "Eyes",
             "elementId": "eyeElement",
             "inputName": "eyesOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "289 305 379 379"
         },
         "eyebrows": {
             "label": "Eyebrows",
             "elementId": "eyebrowElement",
             "inputName": "eyebrowOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "290 235 370 370"
         },
         "mouths": {
             "label": "Mouth",
             "elementId": "mouthElement",
             "inputName": "mouthOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "376 488 239 239"
         },
         "glasses": {
             "label": "Glasses",
             "elementId": "glassesElement",
             "inputName": "glassesOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "267 288 419 419"
         },
         "earrings": {
             "label": "Earrings",
             "elementId": "earringElement",
             "inputName": "earringOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "682 445 163 163"
         },
         "features": {
             "label": "Features",
             "elementId": "featureElement",
             "inputName": "featureOps",
-            "reapplyColor": null
+            "reapplyColor": null,
+            "thumbnail": "306 378 400 400"
         }
     },
     "colors": {

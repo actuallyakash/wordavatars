@@ -6,12 +6,12 @@
     "isEntry": true
   },
   "src-js/customizer/index.js": {
-    "file": "assets/customizer-eYyCAqTG.js",
+    "file": "assets/customizer-7nMVuqeI.js",
     "name": "customizer",
     "src": "src-js/customizer/index.js",
     "isEntry": true,
     "css": [
-      "assets/customizer-VRPjCWu_.css"
+      "assets/customizer-mHKeN_PB.css"
     ]
   }
 }

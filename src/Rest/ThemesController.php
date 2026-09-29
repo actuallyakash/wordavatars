@@ -127,6 +127,7 @@ final class ThemesController extends WP_REST_Controller {
 				'label'        => $meta['label'],
 				'elementId'    => $meta['elementId'],
 				'reapplyColor' => $meta['reapplyColor'],
+				'thumbnail'    => $meta['thumbnail'] ?? null,
 				'values'       => $values,
 			];
 		}
