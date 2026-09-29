@@ -2,10 +2,22 @@ import { createColorField } from './color-picker.js';
 import { thumbnailOptions, thumbnailUrl } from './thumbnails.js';
 import { makeRadioGroup } from './radio-group.js';
 
+const BLANK = 'blank';
+
+/**
+ * Option values with "None" first. Only the display order changes: the server's
+ * alphabetical order also drives identicons, which must stay stable per email.
+ */
+export function optionValues( meta ) {
+	const values = Object.keys( meta.values );
+
+	return values.includes( BLANK ) ? [ BLANK, ...values.filter( ( value ) => BLANK !== value ) ] : values;
+}
+
 function optionLabel( value ) {
 	const { __ } = window.wp.i18n;
 
-	if ( 'blank' === value ) {
+	if ( BLANK === value ) {
 		return __( 'None', 'wordavatars' );
 	}
 
@@ -42,7 +54,7 @@ export function renderPartPicker( container, theme, shellText, type, config, idP
 
 	const thumbnail = thumbnailOptions( shellText, theme, type );
 
-	for ( const value of Object.keys( meta.values ) ) {
+	for ( const value of optionValues( meta ) ) {
 		const label = optionLabel( value );
 
 		const button = document.createElement( 'button' );

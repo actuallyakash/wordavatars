@@ -1,7 +1,7 @@
 import { createState } from './state.js';
 import { loadTheme, loadThemeList } from './theme-loader.js';
 import { composeSvg } from './svg-composer.js';
-import { renderPartPicker } from './part-picker.js';
+import { optionValues, renderPartPicker } from './part-picker.js';
 import { renderPalette } from './color-picker.js';
 import { renderThemePicker } from './theme-picker.js';
 import { renderCategoryTabs } from './category-tabs.js';
@@ -184,7 +184,7 @@ export async function mount( element ) {
 
 			const defaultParts = {};
 			for ( const [ type, meta ] of Object.entries( newTheme.parts ) ) {
-				defaultParts[ type ] = Object.keys( meta.values )[ 0 ];
+				defaultParts[ type ] = optionValues( meta )[ 0 ];
 			}
 
 			const defaultColors = {};
