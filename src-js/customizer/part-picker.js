@@ -1,5 +1,6 @@
 import { createColorField } from './color-picker.js';
 import { thumbnailOptions, thumbnailUrl } from './thumbnails.js';
+import { makeRadioGroup } from './radio-group.js';
 
 function optionLabel( value ) {
 	const { __ } = window.wp.i18n;
@@ -36,7 +37,7 @@ export function renderPartPicker( container, theme, shellText, type, config, idP
 
 	const options = document.createElement( 'div' );
 	options.className = 'wordavatars-customizer__options';
-	options.setAttribute( 'role', 'group' );
+	options.setAttribute( 'role', 'radiogroup' );
 	options.setAttribute( 'aria-labelledby', titleId );
 
 	const thumbnail = thumbnailOptions( shellText, theme, type );
@@ -48,7 +49,8 @@ export function renderPartPicker( container, theme, shellText, type, config, idP
 		button.type = 'button';
 		button.className = 'wordavatars-customizer__tile';
 		button.title = label;
-		button.setAttribute( 'aria-pressed', String( config.parts[ type ] === value ) );
+		button.setAttribute( 'role', 'radio' );
+		button.setAttribute( 'aria-checked', String( config.parts[ type ] === value ) );
 		button.dataset.focusKey = `part:${ type }:${ value }`;
 		button.addEventListener( 'click', () => onSelect( type, value ) );
 
@@ -69,4 +71,5 @@ export function renderPartPicker( container, theme, shellText, type, config, idP
 	}
 
 	container.append( header, options );
+	makeRadioGroup( options, [ ...options.children ] );
 }

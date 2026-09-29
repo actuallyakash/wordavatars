@@ -1,3 +1,5 @@
+import { makeRadioGroup } from './radio-group.js';
+
 export function createColorField( key, meta, config, idPrefix, onSelect ) {
 	const labelId = `${ idPrefix }-color-${ key }`;
 
@@ -11,7 +13,7 @@ export function createColorField( key, meta, config, idPrefix, onSelect ) {
 
 	const swatches = document.createElement( 'div' );
 	swatches.className = 'wordavatars-customizer__swatches';
-	swatches.setAttribute( 'role', 'group' );
+	swatches.setAttribute( 'role', 'radiogroup' );
 	swatches.setAttribute( 'aria-labelledby', labelId );
 
 	// Saved colours may differ in case from the swatch list; both are valid hex.
@@ -23,13 +25,15 @@ export function createColorField( key, meta, config, idPrefix, onSelect ) {
 		button.className = 'wordavatars-customizer__swatch';
 		button.style.backgroundColor = hex;
 		button.setAttribute( 'aria-label', hex );
-		button.setAttribute( 'aria-pressed', String( selected === hex.toLowerCase() ) );
+		button.setAttribute( 'role', 'radio' );
+		button.setAttribute( 'aria-checked', String( selected === hex.toLowerCase() ) );
 		button.dataset.focusKey = `color:${ key }:${ hex }`;
 		button.addEventListener( 'click', () => onSelect( key, hex ) );
 		swatches.appendChild( button );
 	} );
 
 	field.append( label, swatches );
+	makeRadioGroup( swatches, [ ...swatches.children ] );
 
 	return field;
 }
