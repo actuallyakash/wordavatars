@@ -39,6 +39,20 @@ final class SvgEndpoint {
 		add_action( 'init', [ $this, 'add_rewrite_rule' ] );
 		add_filter( 'query_vars', [ $this, 'add_query_vars' ] );
 		add_action( 'template_redirect', [ $this, 'maybe_serve' ] );
+		add_filter( 'redirect_canonical', [ $this, 'skip_canonical_redirect' ] );
+	}
+
+	/**
+	 * Stops WordPress adding a trailing slash to avatar URLs, which cost every
+	 * avatar an extra 301 round trip before the image was served.
+	 *
+	 * @param mixed $redirect_url Canonical URL WordPress wants to redirect to. Typed loosely
+	 *                            because other plugins' filters run first and may return anything.
+	 */
+	public function skip_canonical_redirect( mixed $redirect_url ): mixed {
+		$token = get_query_var( 'wordavatars' );
+
+		return is_string( $token ) && '' !== $token ? false : $redirect_url;
 	}
 
 	/**
