@@ -117,10 +117,45 @@ final class SvgEndpoint {
 			wp_cache_set( $cache_key, $svg, 'wordavatars', DAY_IN_SECONDS );
 		}
 
-		header( 'Content-Type: image/svg+xml' );
+		// Hash of the content, not the config: a plugin update can change the
+		// drawing for an unchanged config, and that must not answer 304.
+		$etag = '"' . substr( md5( $svg ), 0, 16 ) . '"';
+
 		header( 'Cache-Control: public, max-age=31536000, immutable' );
+		header( 'ETag: ' . $etag );
+
+		if ( $this->client_has( $etag ) ) {
+			status_header( 304 );
+			exit;
+		}
+
+		header( 'Content-Type: image/svg+xml' );
 		echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Serving a composed SVG image response, not HTML page output.
 		exit;
+	}
+
+	/**
+	 * Whether the request's If-None-Match header already names this version.
+	 *
+	 * @param string $etag Quoted ETag of the current response.
+	 */
+	private function client_has( string $etag ): bool {
+		if ( ! isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) ) {
+			return false;
+		}
+
+		$header = sanitize_text_field( wp_unslash( (string) $_SERVER['HTTP_IF_NONE_MATCH'] ) );
+
+		// The header may list several tags, mark them weak (W/), or be "*".
+		foreach ( explode( ',', $header ) as $candidate ) {
+			$candidate = trim( $candidate );
+
+			if ( '*' === $candidate || preg_replace( '#^W/#', '', $candidate ) === $etag ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
