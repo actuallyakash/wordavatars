@@ -2,7 +2,7 @@
 Contributors: akashgupta
 Tags: avatar, gravatar, profile, identicon, gutenberg
 Requires at least: 6.4
-Tested up to: 6.6
+Tested up to: 7.1
 Requires PHP: 8.0
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -23,22 +23,35 @@ WordAvatars lets logged-in users design a personalized SVG avatar directly insid
 
 1. Upload the plugin to `/wp-content/plugins/wordavatars/` or install via Plugins > Add New.
 2. Activate the plugin.
-3. Visit your Profile screen, or add the "Avatar Customizer" block to a page, to design your avatar.
+3. Go to Settings > WordAvatars, tick "Enable WordAvatars" and save. Nothing changes on your site until you do this, so you can install the plugin first and switch it on when you're ready.
+4. Visit your Profile screen, or add the "WordAvatars Customizer" block to a page, to design your avatar.
 
 == Frequently Asked Questions ==
 
 = Does this plugin contact Gravatar? =
 
-No. Once activated, WordAvatars fully replaces the Gravatar pipeline — no requests are made to gravatar.com.
+No. Once enabled in Settings > WordAvatars, it fully replaces the Gravatar pipeline — no requests are made to gravatar.com, including for visitors who comment without an account.
 
 = What happens to users who haven't designed an avatar yet? =
 
 They see a deterministic identicon generated from their email address. The same email always produces the same avatar.
 
+= What do guests who comment without an email address see? =
+
+A shared default avatar, served by your own site. Everyone without an email address gets the same one.
+
+= Do commenters' email addresses appear in avatar URLs? =
+
+No. To generate a commenter's avatar, the email is encrypted into the URL with a key derived from your site's secret salts. Only your site can read it back; visitors viewing the page source can't.
+
+= What happens to saved avatars if I deactivate or delete the plugin? =
+
+Deactivating keeps everything, so avatars come back if you reactivate. Deleting the plugin from the Plugins screen removes all saved avatars and the plugin's settings.
+
 == Screenshots ==
 
 1. The avatar customizer on the Profile screen.
-2. The Avatar Customizer block on the front end.
+2. The WordAvatars Customizer block on the front end.
 
 == Changelog ==
 
