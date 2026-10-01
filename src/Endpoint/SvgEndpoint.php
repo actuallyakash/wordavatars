@@ -25,6 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class SvgEndpoint {
 	/**
+	 * Pretty-URL pattern for avatar requests.
+	 */
+	public const REWRITE_REGEX = '^wordavatars/([a-zA-Z0-9_-]+)/([a-f0-9]{10})\.svg$';
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Registry $registry Theme registry for composition.
@@ -60,7 +65,7 @@ final class SvgEndpoint {
 	 */
 	public function add_rewrite_rule(): void {
 		add_rewrite_rule(
-			'^wordavatars/([a-zA-Z0-9_-]+)/([a-f0-9]{10})\.svg$',
+			self::REWRITE_REGEX,
 			'index.php?wordavatars=$matches[1]&wordavatars_hash=$matches[2]',
 			'top'
 		);

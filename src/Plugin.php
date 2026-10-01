@@ -85,6 +85,11 @@ final class Plugin {
 	 * Deactivation hook: removes the plugin's rewrite rule.
 	 */
 	public static function deactivate(): void {
+		global $wp_rewrite;
+
+		// The rule was registered on init earlier in this same request, so a
+		// plain flush would write it straight back into the stored rules.
+		unset( $wp_rewrite->extra_rules_top[ \WordAvatars\Endpoint\SvgEndpoint::REWRITE_REGEX ] );
 		flush_rewrite_rules();
 	}
 }
