@@ -37,9 +37,7 @@ final class Plugin {
 
 		( new \WordAvatars\Endpoint\SvgEndpoint( $registry ) )->register();
 
-		if ( function_exists( 'sodium_crypto_secretbox' ) ) {
-			( new \WordAvatars\Avatar\Renderer( $registry ) )->register();
-		}
+		( new \WordAvatars\Avatar\Renderer( $registry ) )->register();
 
 		add_action(
 			'rest_api_init',

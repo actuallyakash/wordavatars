@@ -69,3 +69,15 @@ function generate_identicon_config( Theme $theme, string $email ): array {
 		'colors'  => $colors,
 	];
 }
+
+/**
+ * Shared avatar for visitors with no email address. Everyone without one
+ * gets the same avatar.
+ *
+ * @param Theme $theme Theme whose parts and swatches seed the config.
+ *
+ * @return array{version: int, theme: string, parts: array<string, string>, colors: array<string, string>}
+ */
+function default_avatar_config( Theme $theme ): array {
+	return generate_identicon_config( $theme, '' );
+}

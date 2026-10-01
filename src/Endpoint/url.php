@@ -49,6 +49,11 @@ function svg_endpoint_url( string $token, array $config ): string {
 }
 
 /**
+ * Endpoint token for the shared default avatar.
+ */
+const DEFAULT_AVATAR_TOKEN = 'd';
+
+/**
  * Site-derived secret key for email token encryption.
  */
 function email_token_key(): string {

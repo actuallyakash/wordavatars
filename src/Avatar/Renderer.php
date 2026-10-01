@@ -16,6 +16,8 @@ use WP_User;
 use function WordAvatars\Endpoint\encode_email_token;
 use function WordAvatars\Endpoint\svg_endpoint_url;
 
+use const WordAvatars\Endpoint\DEFAULT_AVATAR_TOKEN;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -108,31 +110,30 @@ final class Renderer {
 	private function resolve_url( mixed $id_or_email ): ?string {
 		[ $user_id, $email ] = $this->resolve_identity( $id_or_email );
 
-		if ( null !== $user_id ) {
-			$raw = get_user_meta( $user_id, '_wordavatars_config', true );
-
-			if ( is_string( $raw ) && '' !== $raw ) {
-				$decoded = json_decode( $raw, true );
-
-				if ( is_array( $decoded ) ) {
-					return svg_endpoint_url( 'u' . $user_id, $decoded );
-				}
-			}
-		}
-
-		if ( null === $email || ! is_email( $email ) ) {
-			return null;
-		}
-
 		$theme = $this->registry->get( $this->registry->default_slug() );
 
 		if ( null === $theme ) {
 			return null;
 		}
 
-		$config = generate_identicon_config( $theme, $email );
+		$user = null !== $user_id ? get_userdata( $user_id ) : false;
 
-		return svg_endpoint_url( encode_email_token( $email ), $config );
+		if ( false !== $user ) {
+			$raw     = get_user_meta( $user->ID, '_wordavatars_config', true );
+			$decoded = ( is_string( $raw ) && '' !== $raw ) ? json_decode( $raw, true ) : null;
+
+			// Without a saved design the endpoint derives the identicon from the
+			// account's email server-side, so no encrypted token is needed.
+			$config = is_array( $decoded ) ? $decoded : generate_identicon_config( $theme, $user->user_email );
+
+			return svg_endpoint_url( 'u' . $user->ID, $config );
+		}
+
+		if ( null !== $email && is_email( $email ) ) {
+			return svg_endpoint_url( encode_email_token( $email ), generate_identicon_config( $theme, $email ) );
+		}
+
+		return svg_endpoint_url( DEFAULT_AVATAR_TOKEN, default_avatar_config( $theme ) );
 	}
 
 	/**

@@ -12,6 +12,7 @@ namespace WordAvatars\Endpoint;
 use WordAvatars\Theme\Registry;
 
 use function WordAvatars\Avatar\compose_svg;
+use function WordAvatars\Avatar\default_avatar_config;
 use function WordAvatars\Avatar\generate_identicon_config;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -116,13 +117,28 @@ final class SvgEndpoint {
 	 * @return array<string, mixed>|null
 	 */
 	private function resolve_config( string $token ): ?array {
+		$theme = $this->registry->get( $this->registry->default_slug() );
+
+		if ( null === $theme ) {
+			return null;
+		}
+
+		if ( DEFAULT_AVATAR_TOKEN === $token ) {
+			return default_avatar_config( $theme );
+		}
+
 		if ( str_starts_with( $token, 'u' ) ) {
-			$user_id = (int) substr( $token, 1 );
-			$raw     = get_user_meta( $user_id, '_wordavatars_config', true );
+			$user = get_userdata( (int) substr( $token, 1 ) );
+
+			if ( false === $user ) {
+				return null;
+			}
+
+			$raw     = get_user_meta( $user->ID, '_wordavatars_config', true );
 			$decoded = ( is_string( $raw ) && '' !== $raw ) ? json_decode( $raw, true ) : null;
 
 			if ( ! is_array( $decoded ) ) {
-				return null;
+				return generate_identicon_config( $theme, $user->user_email );
 			}
 
 			/**
@@ -133,18 +149,8 @@ final class SvgEndpoint {
 			return $decoded;
 		}
 
-		if ( str_starts_with( $token, 'e' ) ) {
-			$email = decode_email_token( $token );
+		$email = decode_email_token( $token );
 
-			if ( null === $email ) {
-				return null;
-			}
-
-			$theme = $this->registry->get( $this->registry->default_slug() );
-
-			return null === $theme ? null : generate_identicon_config( $theme, $email );
-		}
-
-		return null;
+		return null === $email ? null : generate_identicon_config( $theme, $email );
 	}
 }
