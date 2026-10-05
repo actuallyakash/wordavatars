@@ -2,6 +2,9 @@
  * Arrow-key navigation for a single-choice group (roving tabindex).
  * Moving also selects, as with native radio buttons. In a CSS grid,
  * Up/Down move by a full row; elsewhere they behave like Left/Right.
+ *
+ * @param {HTMLElement}   group Container that receives the keydown events.
+ * @param {HTMLElement[]} items Options in the group, in DOM order.
  */
 export function makeRadioGroup( group, items ) {
 	const checked = items.findIndex( ( item ) => 'true' === item.getAttribute( 'aria-checked' ) );
@@ -12,7 +15,7 @@ export function makeRadioGroup( group, items ) {
 	} );
 
 	group.addEventListener( 'keydown', ( event ) => {
-		const index = items.indexOf( document.activeElement );
+		const index = items.indexOf( group.ownerDocument.activeElement );
 
 		if ( -1 === index ) {
 			return;

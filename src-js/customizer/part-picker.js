@@ -7,6 +7,9 @@ const BLANK = 'blank';
 /**
  * Option values with "None" first. Only the display order changes: the server's
  * alphabetical order also drives identicons, which must stay stable per email.
+ *
+ * @param {Object} meta Part metadata from the theme manifest.
+ * @return {string[]} Option values.
  */
 export function optionValues( meta ) {
 	const values = Object.keys( meta.values );
@@ -43,7 +46,7 @@ export function renderPartPicker( container, theme, shellText, type, config, idP
 
 	if ( meta.reapplyColor ) {
 		header.appendChild(
-			createColorField( meta.reapplyColor, theme.colors[ meta.reapplyColor ], config, idPrefix, onColorSelect )
+			createColorField( meta.reapplyColor, theme.colors[ meta.reapplyColor ], config, idPrefix, onColorSelect ),
 		);
 	}
 

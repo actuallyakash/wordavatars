@@ -21,7 +21,7 @@ function canonical( value ) {
 		return Object.fromEntries(
 			Object.keys( value )
 				.sort()
-				.map( ( key ) => [ key, canonical( value[ key ] ) ] )
+				.map( ( key ) => [ key, canonical( value[ key ] ) ] ),
 		);
 	}
 
@@ -135,7 +135,8 @@ export async function mount( element ) {
 	function render() {
 		const { theme: currentTheme, shellText: currentShell, config, activeType } = state.get();
 
-		const focused = root.contains( document.activeElement ) ? document.activeElement.dataset.focusKey : undefined;
+		const { activeElement } = root.ownerDocument;
+		const focused = root.contains( activeElement ) ? activeElement.dataset.focusKey : undefined;
 		const focusKey = pendingFocusKey ?? focused;
 		pendingFocusKey = null;
 
@@ -174,7 +175,7 @@ export async function mount( element ) {
 				( type, value ) => {
 					state.set( { config: { ...config, parts: { ...config.parts, [ type ]: value } } } );
 				},
-				selectColor
+				selectColor,
 			);
 		}
 
