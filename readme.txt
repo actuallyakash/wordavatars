@@ -53,6 +53,16 @@ Deactivating keeps everything, so avatars come back if you reactivate. Deleting 
 1. The avatar customizer on the Profile screen.
 2. The WordAvatars Customizer block on the front end.
 
+== Development ==
+
+The JavaScript in `dist/` is built from the source in `src-js/`. The source code and build tools are on GitHub: https://github.com/actuallyakash/wordavatars
+
+To build it yourself:
+
+1. Install Node.js 20 or later.
+2. Clone the repository and run `npm install` in it.
+3. Run `npm run build` to regenerate `dist/`.
+
 == Changelog ==
 
 = 0.1.0 =
