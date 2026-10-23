@@ -7,7 +7,8 @@
         "build": "vite build",
         "check:svg": "php bin/check-theme-svgs.php",
         "lint:js": "eslint .",
-        "lint:js:fix": "eslint . --fix"
+        "lint:js:fix": "eslint . --fix",
+        "zip": "bin/build-zip.sh"
     },
     "devDependencies": {
         "@wordpress/eslint-plugin": "^27.0.0",
