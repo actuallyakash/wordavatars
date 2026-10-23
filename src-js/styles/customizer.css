@@ -26,6 +26,12 @@
 	line-height: 1.5;
 }
 
+/* Centre in themes whose content area is wider than the widget. The Profile
+   screen stays left-aligned to match the rest of the wp-admin form. */
+[data-mode="block"] > .wordavatars-customizer {
+	margin-inline: auto;
+}
+
 .wordavatars-customizer *,
 .wordavatars-customizer *::before,
 .wordavatars-customizer *::after {
