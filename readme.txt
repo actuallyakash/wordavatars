@@ -90,5 +90,5 @@ To build it yourself:
 
 == Credits ==
 
-* "Avataaars" avatar style by Pablo Stanley (https://avataaars.com/), free for personal and commercial use.
+* "Avataaars" avatar style designed by Pablo Stanley (https://avataaars.com/). The artwork comes from the Avataaars React library by Pablo Stanley and Fang-Pen Lin (https://github.com/fangpenlin/avataaars), licensed MIT.
 * "Adventurer" avatar style by Lisa Wischofsky, via DiceBear (https://www.dicebear.com/styles/adventurer/), licensed CC BY 4.0.
