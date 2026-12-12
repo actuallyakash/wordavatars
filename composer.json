@@ -10,7 +10,7 @@
     },
     "scripts": {
         "lint": "phpcs",
-        "static-analysis": "phpstan analyse -c phpstan.neon.dist --memory-limit=512M"
+        "static-analysis": "phpstan analyse -c phpstan.neon.dist --memory-limit=1G"
     },
     "config": {
         "allow-plugins": {

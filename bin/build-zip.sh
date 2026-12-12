@@ -36,7 +36,7 @@ stage=$( mktemp -d )
 trap 'rm -rf "$stage"' EXIT
 
 mkdir "$stage/wordavatars"
-cp -R wordavatars.php uninstall.php readme.txt CREDITS.md src assets dist "$stage/wordavatars/"
+cp -R wordavatars.php uninstall.php readme.txt src assets dist "$stage/wordavatars/"
 find "$stage/wordavatars" -name .DS_Store -delete
 
 mkdir -p release

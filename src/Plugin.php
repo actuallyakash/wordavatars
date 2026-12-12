@@ -25,8 +25,6 @@ final class Plugin {
 		require_once WORDAVATARS_DIR . '/src/Avatar/identicon.php';
 		require_once WORDAVATARS_DIR . '/src/Endpoint/url.php';
 
-		add_action( 'plugins_loaded', [ self::class, 'load_textdomain' ] );
-
 		( new \WordAvatars\Settings() )->register();
 
 		if ( ! \WordAvatars\Settings::is_enabled() ) {
@@ -52,13 +50,6 @@ final class Plugin {
 		}
 
 		( new \WordAvatars\Block() )->register();
-	}
-
-	/**
-	 * Loads the plugin text domain.
-	 */
-	public static function load_textdomain(): void {
-		load_plugin_textdomain( 'wordavatars', false, dirname( plugin_basename( WORDAVATARS_FILE ) ) . '/languages' );
 	}
 
 	/**

@@ -11,11 +11,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-global $wpdb;
-
 // User meta lives in a single, network-wide table — no per-site loop needed,
-// even on multisite.
-$wpdb->delete( $wpdb->usermeta, [ 'meta_key' => '_wordavatars_config' ] ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+// even on multisite. delete_metadata() also clears the user meta cache.
+delete_metadata( 'user', 0, '_wordavatars_config', '', true );
 
 /**
  * Deletes the plugin's options for the current site.
