@@ -72,4 +72,4 @@ Avatar art comes from Avataaars by Pablo Stanley and Adventurer by Lisa Wischofs
 
 ## License
 
-GPLv2 or later.
+GPLv2 or later. See [`LICENSE`](LICENSE).
