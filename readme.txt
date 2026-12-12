@@ -1,6 +1,6 @@
 === WordAvatars ===
-Contributors: akashgupta
-Tags: avatar, gravatar, profile, identicon, gutenberg
+Contributors: actuallyakash
+Tags: avatar, gravatar, profile, community, membership
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
@@ -8,16 +8,36 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Design your own avatar inside WordPress — replaces Gravatar with a local, privacy-friendly avatar generator.
+Give every user a fun, cartoon-style avatar, even without a profile photo. Replaces Gravatar, runs entirely on your site.
 
 == Description ==
 
-WordAvatars lets logged-in users design a personalized SVG avatar directly inside your WordPress site, instead of relying on Gravatar. Users who haven't customized an avatar get a deterministic identicon derived from their email address — the same email always produces the same avatar, with no data ever sent to a third-party service.
+On most WordPress sites, nearly everyone shows up as the same grey silhouette. Most people don't have a Gravatar, and few will upload a photo. Comment threads, author boxes, forums and member lists end up as a wall of identical blanks.
 
-* Design your avatar via a Gutenberg block or your Profile screen
-* Two avatar styles included: Avataaars and Adventurer
-* Fully replaces Gravatar across comments, author boxes, and the admin bar
-* No external HTTP requests — everything renders locally as SVG
+WordAvatars gives every user a colourful, cartoon-style avatar automatically, from the moment they register. Nobody has to do anything. Users who want to make it their own can design it themselves: pick a hairstyle, eyes, mouth, clothes, accessories and colours.
+
+= Why site owners use it =
+
+* **No more blank avatars.** Every user gets their own avatar, generated from their email address. The same email always gets the same avatar, so people are easy to recognise across your site.
+* **A small moment of fun for your users.** Designing an avatar is a quick, personal touch for new members, students or commenters, and it makes your site feel more alive.
+* **Works where avatars already appear.** It replaces Gravatar everywhere WordPress shows an avatar: comments, author boxes, the admin bar, and any theme or plugin that uses the standard WordPress avatar functions.
+* **Private by default.** Avatars are drawn on your own server as SVG. Nothing is sent to Gravatar or any other service, and commenters' email addresses never appear in avatar URLs.
+
+= Features =
+
+* Avatar builder on the user's Profile screen
+* "WordAvatars Customizer" block, so members can design their avatar on any front-end page, such as an account or onboarding page
+* Two avatar styles: Avataaars and Adventurer
+* Automatic avatars for users who haven't designed one, and for guests who comment
+* Off until you switch it on in Settings > WordAvatars, so you can install it and set things up first
+
+= Good fit for =
+
+* Blogs and news sites with active comment sections
+* Communities, forums and membership sites
+* Online course, LMS and gamified learning sites
+* Multi-author blogs and team sites
+* Any site where people rarely set a profile photo
 
 == Installation ==
 
