@@ -429,6 +429,9 @@
 	-webkit-box-orient: vertical;
 	-webkit-line-clamp: 2;
 	overflow-wrap: anywhere;
+
+	/* Tiles are buttons, and themes often give buttons nowrap: the label must still wrap to two lines. */
+	white-space: normal;
 }
 
 .wordavatars-customizer .wordavatars-customizer__tile[aria-checked="true"] .wordavatars-customizer__tile-label {
